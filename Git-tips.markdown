@@ -1,4 +1,12 @@
 This page aims at providing useful references about Git. 
 
-## Links
+## Branching
 * Excellent tutorial about use of branching in Git: https://www.atlassian.com/git/tutorials/using-branches
+
+* To push a new local branch to remote, and to make it immediately trackable, so that `git pull` and `git push` work immediately: 
+
+```
+$ git checkout -b feature_branch_name
+... edit files, add and commit ...
+$ git push -u origin feature_branch_name
+```
