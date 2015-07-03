@@ -2,6 +2,7 @@ This page aims at providing useful references about Git.
 
 ## Branching
 * Excellent tutorial about use of branching in Git: https://www.atlassian.com/git/tutorials/using-branches
+(with command for cherry-picking commits)
 
 * To push a new local branch to remote, and to make it immediately trackable, so that `git pull` and `git push` work immediately: 
 
