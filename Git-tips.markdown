@@ -11,3 +11,10 @@ $ git checkout -b feature_branch_name
 $ git push -u origin feature_branch_name
 ```
 See http://stackoverflow.com/a/6232535/1768736
+
+* To delete a branch locally and remotely 
+
+```
+git branch -d <branchName>            #delete local branch
+git push origin --delete <branchName> #delete from 'origin' remote
+```
