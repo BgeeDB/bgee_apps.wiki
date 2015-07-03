@@ -23,6 +23,9 @@ Afterwards, it is recommended to make a pruning on all computers using the proje
 ```
 git fetch <remote> --prune # Delete multiple obsolete tracking branches
 git fetch <remote> -p      # Shorter
+
+# Note, to see you remote tracking branches:
+git branch -r              
 ```
 See http://stackoverflow.com/a/23961231/1768736
 
