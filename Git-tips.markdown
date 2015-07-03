@@ -10,3 +10,4 @@ $ git checkout -b feature_branch_name
 ... edit files, add and commit ...
 $ git push -u origin feature_branch_name
 ```
+See http://stackoverflow.com/a/6232535/1768736
