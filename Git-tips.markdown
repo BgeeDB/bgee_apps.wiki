@@ -6,18 +6,25 @@ This page aims at providing useful references about Git.
 * To push a new local branch to remote, and to make it immediately trackable, so that `git pull` and `git push` work immediately: 
 
 ```
-$ git checkout -b feature_branch_name
+git checkout -b <branchName>
 ... edit files, add and commit ...
-$ git push -u origin feature_branch_name
+git push -u <remote> <branchName>
 ```
 See http://stackoverflow.com/a/6232535/1768736
 
 * To delete a branch locally and remotely 
 
 ```
-git branch -d <branchName>            #delete local branch
-git push origin --delete <branchName> #delete from 'origin' remote
+git branch -d <branchName>              #delete local branch
+git push <remote> --delete <branchName> #delete from remote (e.g., 'origin')
 ```
+Afterwards, it is recommended to make a pruning on all computers using the project, to remove obsolete tracking branches
+
+```
+git fetch <remote> --prune # Delete multiple obsolete tracking branches
+git fetch <remote> -p      # Shorter
+```
+See http://stackoverflow.com/a/23961231/1768736
 
 * To "cherry-pick" a specific commit from another branch: 
 
