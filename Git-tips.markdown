@@ -35,3 +35,9 @@ See http://stackoverflow.com/a/23961231/1768736
 git checkout <targetBranch>
 git cherry-pick 62ecb3       #hash of the targeted commit
 ```
+
+* To merge branches, it is recommended to forbid fast-forward merges even if possible, to always get a specific commit for the whole merge: 
+
+```
+git merge --no-ff <targetBranch>
+```
