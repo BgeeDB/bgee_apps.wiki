@@ -32,7 +32,7 @@ See http://stackoverflow.com/a/23961231/1768736
 * To "cherry-pick" a specific commit from another branch: 
 
 ```
-git checkout <targetBranch>
+git checkout <branchName>
 git cherry-pick 62ecb3       #hash of the targeted commit
 ```
 
