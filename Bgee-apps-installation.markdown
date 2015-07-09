@@ -110,6 +110,38 @@ mvn clean install
 mvn clean install -DskipITs
 ```
 
+(See more command examples in the `Tips` section below)
+
+#### Troubleshooting
+
+* If you have the error: 
+
+```
+Unable to find javadoc command: The environment variable JAVA_HOME is not correctly set
+```
+
+Just set your JAVA_HOME (on Mac: `export JAVA_HOME=$(/usr/libexec/java_home)`) 
+
+* If you have never built the entire project yet (use of `--projects` option to build only specific modules), Maven might complain about missing dependencies when building a specific module; this is because they are not in the central Maven repository, they are automatically installed when building the root project `BGEE_APPS_HOME`, not when building some specific modules: 
+  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run: 
+
+```
+# you really need to run it from that directory
+./mvn-install-file.sh 
+```
+
+* If you get an `OutOfMemory` error, you need to increase the java heap space, through the `MAVEN_OPTS` var, that allows to provide options to the JVM. For instance, use:
+
+```
+   export MAVEN_OPTS="-Xmx2g"; mvn clean install
+```
+
+This cannot be done in the pom.xml, because the JVM is already started when the pom.xml is read. It is possible to configure the maven-surefire-plugin in the pom.xml, to increase heap space for unit tests, but then the build after unit tests might fail with an OutOfMemory error.
+
+This should be required only if you run the build on a machine with low memory. 
+
+#### Tips
+
 * To build only specific modules: 
 
 ```
@@ -139,21 +171,6 @@ mvn clean install -Dmaven.javadoc.skip=true
 ```
 mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
 ```
-
-#### Troubleshooting
-
-* If you have the error: 
-
-```
-Unable to find javadoc command: The environment variable JAVA_HOME is not correctly set
-```
-
-Just set your JAVA_HOME (on Mac: `export JAVA_HOME=$(/usr/libexec/java_home)`) 
-
-* If you have never built the entire project yet (use of `--projects` option to build only specific modules), Maven might complain about missing dependencies when building a specific module; this is because they are not in the central Maven repository, they are automatically installed when building the root project `BGEE_APPS_HOME`, not when building some specific modules: 
-  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory);
-
-#### Tips
 
 The order of the phases of the maven build cycle is: `validate`, `compile`, `test`, `package`, `integration-test`, `verify`, `install`, `deploy`. If you launch a phase, all previous phases will be executed. So: 
 
