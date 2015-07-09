@@ -1,7 +1,7 @@
 Table of content: 
 * [Environment](#environment)
   * [Git](#git)
-  * [Java](#gava)
+  * [Java](#java)
   * [Maven](#maven)
   * [Eclipse](#eclipse)
   * [MySQL](#mySQL) (not mandatory)
