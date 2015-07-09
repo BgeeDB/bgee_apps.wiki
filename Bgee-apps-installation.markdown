@@ -24,18 +24,6 @@ Recommended IDE is Eclipse:
 
 * Install [m2e](http://www.eclipse.org/m2e/) (a connector between Maven and Eclipse)
 
-* Import the Bgee project: 
-  * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
-  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (<code>BGEE_APPS_HOME</code>, <code>bgee-core</code>, <code>bgee-dao-api</code>, <code>bgee-dao-sql</code>, <code>bgee-pipeline</code>, and <code>bgee-webapp</code>), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
-
-#### Troubleshooting
-
-* If you have never built the project from the command line yet, Eclipse will complain about missing dependencies (because they are not in the central Maven repository; they are automatically installed when building the project from the command line): 
-  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory); 
-  * then, in Eclipse, you can right click on the module, and select `Maven` > `Update project`, and check `Force Update of Snapshot/Releases`.
-
-* If Eclipse complains about not finding a compiler for Java 7, you can point to your Java 7 home. Go to `Preferences` > `Java` > `Installed JREs`, and edit the values for `Java SE 7`.
-
 ### MySQL
 
 If you want to be able to run integration tests (not mandatory), you need to install a local MySQL database, version >= 5.6. 
@@ -134,6 +122,37 @@ mvn clean install --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
 mvn clean install -DskipTests 
 ```
 
+* To skip unit tests but run integration tests: 
+
+```
+mvn clean install --Dskip.surefire.tests=true 
+```
+
+* To skip javadoc generation: 
+
+```
+mvn clean install -Dmaven.javadoc.skip=true
+```
+
+* Super-combo-lazy command: 
+
+```
+mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
+```
+
+#### Troubleshooting
+
+* If you have the error: 
+
+```
+Unable to find javadoc command: The environment variable JAVA_HOME is not correctly set
+```
+
+Just set your JAVA_HOME (on Mac: `export JAVA_HOME=$(/usr/libexec/java_home)`) 
+
+* If you have never built the entire project yet (use of `--projects` option to build only specific modules), Maven might complain about missing dependencies when building a specific module; this is because they are not in the central Maven repository, they are automatically installed when building the root project `BGEE_APPS_HOME`, not when building some specific modules: 
+  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory);
+
 #### Tips
 
 The order of the phases of the maven build cycle is: `validate`, `compile`, `test`, `package`, `integration-test`, `verify`, `install`, `deploy`. If you launch a phase, all previous phases will be executed. So: 
@@ -165,3 +184,17 @@ mvn clean install
 ```
 
 Based on the order of the phases, this command would execute unit tests, and integration tests. Note that we have attached the generation of the javadoc and of the source jar to this `install` phase.
+
+### Eclipse 
+
+* Import the Bgee project: 
+  * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
+  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (`BGEE_APPS_HOME`, `bgee-core`, `bgee-dao-api`, `bgee-dao-sql`, `bgee-pipeline`, and `bgee-webapp`), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
+
+#### Troubleshooting
+
+* If you have never built the project from the command line yet, Eclipse will complain about missing dependencies (because they are not in the central Maven repository; they are automatically installed when building the project from the command line): 
+  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory); 
+  * then, in Eclipse, you can right click on the module, and select `Maven` > `Update project`, and check `Force Update of Snapshot/Releases`.
+
+* If Eclipse complains about not finding a compiler for Java 7, you can point to your Java 7 home. Go to `Preferences` > `Java` > `Installed JREs`, and edit the values for `Java SE 7`.
