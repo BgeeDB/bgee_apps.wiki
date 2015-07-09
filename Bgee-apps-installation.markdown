@@ -115,6 +115,7 @@ First, make sure to have followed the [minimal configuration step](#minimal-conf
 
 * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
 * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (`BGEE_APPS_HOME`, `bgee-core`, `bgee-dao-api`, `bgee-dao-sql`, `bgee-pipeline`, and `bgee-webapp`), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
+* Note that Git is fully integrated within Eclipse. However, each time you use `git checkout` to change branch, you should rebuild the project in Eclipse (select modules, right click, then `Maven` > `Update project`, check `Force Update of Snapshot/Releases`, press `OK`)
 
 ## Troubleshooting/Tips
 
