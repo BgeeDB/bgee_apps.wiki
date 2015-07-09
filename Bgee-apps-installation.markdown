@@ -85,6 +85,7 @@ If you want to be able to run integration tests (not mandatory), you need to ins
 
 #### Build the project
 
+When building the project, Maven will put all the built files in the `target/` directory of each module (e.g., the Bgee webapp WAR file will end up in `BGEE_APPS_HOME/bgee-webapp/target/`).
 
 * To fully build the entire project, but skipping integration tests and javadoc generation, go to the root directory of the project (denoted as `BGEE_APPS_HOME`), and run the command:
 
