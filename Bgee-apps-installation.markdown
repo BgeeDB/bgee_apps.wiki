@@ -69,19 +69,28 @@ If you want to be able to run integration tests (not mandatory), you need to ins
 #### Build the project
 
 
-* To fully build the entire project, only skipping integration tests (integration tests require by default a local MySQL database running, and to follow the advanced configuration steps). Go to the root directory of the project (denoted as `BGEE_APPS_HOME`), and run the command:
+* To fully build the entire project, but skipping integration tests and javadoc generation, go to the root directory of the project (denoted as `BGEE_APPS_HOME`), and run the command:
 
 ```
-mvn clean install -DskipITs
+mvn clean install -DskipITs -Dmaven.javadoc.skip=true
 ```
 
-* To build the entire project, running all tests:  
+(integration tests require by default a local MySQL database running, and to follow the advanced configuration steps;
+Javadoc generation requires to have both JDK 7 and JDK 8 intalled; I won't go into details here, but we will completely move to Java 8 soon anyway)
+
+* To build the entire project, running all tests, skipping javadoc:  
 
 ```
-mvn clean install
+mvn clean install -Dmaven.javadoc.skip=true
 ```
 
-(See more command examples in the `Tips` section, notably how to build only specific modules)
+* Super-combo-lazy command, skipping all tests, javadoc generation, and building only the module `bgee-webapp`: 
+
+```
+mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-webapp
+```
+
+(See more command examples in the `Tips` section)
 
 ### Eclipse 
 
@@ -138,12 +147,6 @@ mvn clean install --Dskip.surefire.tests=true
 
 ```
 mvn clean install -Dmaven.javadoc.skip=true
-```
-
-* Super-combo-lazy command: 
-
-```
-mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
 ```
 
 #### Explanations about Maven phases 
