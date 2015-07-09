@@ -47,7 +47,9 @@ The view is responsible for generating the response from server. The Bgee webapp
 
 The class used to communicate between the `controller` and `view` layers is `org.bgee.controller.RequestParameters`. This class is responsible for extracting parameters from URLs (used in the `controller` layer), or for generating URLs based on provided parameters (mostly used in the `view` layer). 
 
-Without demonstrating all the features of this class, there notably exist helper getter/setter methods used to access the most common parameters. Notably: 
+The class `org.bgee.controller.URLParameters` defines the allowed parameters, the order in which they should be stored in URLs, their type, accepted format, max length, etc. These parameters are then used by `RequestParameters` objects to read/write parameters in URLs. 
+
+Without demonstrating all the features of these classes, there notably exist helper getter/setter methods in the `RequestParameters` class, used to access the most common parameters. Notably: 
 
 * `getPage`/`setPage`: get/set the 'page' parameter, allowing to specify which `Page Controller` should handle the query.
 * `isTheHomePage`, `isADownloadPageCategory`, `isATopAnatPageCategory`, ...
@@ -58,7 +60,7 @@ Without demonstrating all the features of this class, there notably exist helper
 
 ### Javascript layout
 
-The javascript files are stored in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/`. This directory contains the Bgee javascript files, while the sub-directory `lib/` contains libraries, such as jQuery or AngularJS. 
+The javascript files are stored in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/`. This directory contains the Bgee javascript files, while the sub-directory `lib/` contains libraries, such as jQuery or AngularJS. In Eclipse, these files appear under `Deployed Resources` > `webapp`. 
 
 Some files are always included in all pages, others are specific to a given type of pages (e.g., download files pages, documentation pages, topAnat pages).
 
@@ -75,12 +77,23 @@ It also loads two global vars:
 
 #### `requestparameters.js`
 
+This file defines the class `requestParameters`, allowing to generate URLs, or to read parameters from URLs. This class mirrors the Java `RequestParamenters` class, and they are kept in sync for the most part. 
+
+Notable methods: 
+
+##### `getRequestURL`
+
+##### `getRequestHash`
+
+#### `bgeeproperties.js`
+
+This file defines the class `bgeeProperties`, allowing to retrieve properties specific to the Bgee webapp. This notably defines the `host` and `path` parameters to generate URLs and perform AJAX queries. By default, they are the `host` and `path` of the webapp that generated the page, but they could be easily changed to perform queries to a different server.
+
 #### `urlparameters.js`
 
-
+This file define a var `urlParameters`, defining the allowed parameters, the order in which they should be stored in URLs, their type, accepted format, max length, etc. These parameters are then used by `requestParameters` objects to read/write parameters in URL. 
 
 ### CSS layout
-controller
-view
+
 - in eclipse, js and css files will be displayed under "Deployed Resources", in the "webapp" directory.
 
