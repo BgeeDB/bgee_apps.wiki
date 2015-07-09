@@ -66,51 +66,22 @@ If you want to be able to run integration tests (not mandatory), you need to ins
 
 ```
 
-#### Advanced configuration
-
-* You can build and use the Bgee Maven project with no further configuration, but, if you'd like to run integration tests, you need an additional configuration (note: you will still be able to run unit tests in any case; but integration tests depend on the machine environment, this is why you need to add a configuration in your `settings.xml` file).
-
-* For these integration tests, you will need a MySQL database running, and you need to provide the root username and password in your `settings.xml`: 
-
-```xml
-<settings>
-  ...
-  <profiles>
-    ...
-    <profile>
-      <id>bgee-database-root</id>
-      <properties>
-        <bgee.database.root.username>rootUsername</bgee.database.root.username>
-        <bgee.database.root.password>rootPassword</bgee.database.root.password>
-      </properties>
-    </profile>
-  ...
-  </profiles>
-  ...
-  <activeProfiles>
-    <activeProfile>bgee-database-root</activeProfile>
-    ...
-  </activeProfiles>
-  ...
-</settings>
-
-```
-
 #### Build the project
 
-* To build the entire project, running all tests, go to the root directory of the project (denoted as `BGEE_APPS_HOME`), and run the command: 
 
-```
-mvn clean install
-```
-
-* To skip the integration tests (that need by default a local MySQL database running, and to configure a `settings.xml` file, see configuration section above), but to run the unit tests: 
+* To fully build the entire project, only skipping integration tests (integration tests require by default a local MySQL database running, and to follow the advanced configuration steps). Go to the root directory of the project (denoted as `BGEE_APPS_HOME`), and run the command:
 
 ```
 mvn clean install -DskipITs
 ```
 
-(See more command examples in the `Tips` section below, notably how to run integration tests using a distant MySQL server)
+* To build the entire project, running all tests:  
+
+```
+mvn clean install
+```
+
+(See more command examples in the `Tips` section, notably how to build only specific modules)
 
 ### Eclipse 
 
@@ -174,14 +145,6 @@ mvn clean install -Dmaven.javadoc.skip=true
 mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
 ```
 
-#### MySQL server for tests
-
-If the MySQL server used for running integration tests is not on your machine, or does not use the default port, you should provide the JDBC connection URL to connect to the server. The property is `bgee.jdbc.connectionURL`. Default value is `jdbc:mysql://127.0.0.1/`. Note that this URL should not contain any database name or properties, and should be solely defined for MySQL (needs to start with `jdbc:mysql`, do not parameterize log4jdbc here for instance). Example:
-
-```
-mvn verify -Dbgee.jdbc.connectionURL=jdbc:mysql://myOtherHost/
-``` 
-
 #### Explanations about Maven phases 
 
 Note: the order of the phases of the maven build cycle is: `validate`, `compile`, `test`, `package`, `integration-test`, `verify`, `install`, `deploy`. If you launch a phase, all previous phases will be executed. So: 
@@ -238,5 +201,40 @@ Based on the order of the phases, this command would execute unit tests, and int
 
 * To change an already existing project into a maven project, right click on the project > `Configure` > `Convert to Maven Project`.
 
+## Advanced configuration
 
+### Bgee Maven project
 
+* If you'd like to run integration tests, you need an additional configuration (note: you will still be able to run unit tests in any case; but integration tests depend on the machine environment, this is why you need to add a configuration in your `settings.xml` file).
+
+* For these integration tests, you will need a MySQL database running, and you need to provide the root username and password in your `settings.xml`: 
+
+```xml
+<settings>
+  ...
+  <profiles>
+    ...
+    <profile>
+      <id>bgee-database-root</id>
+      <properties>
+        <bgee.database.root.username>rootUsername</bgee.database.root.username>
+        <bgee.database.root.password>rootPassword</bgee.database.root.password>
+      </properties>
+    </profile>
+  ...
+  </profiles>
+  ...
+  <activeProfiles>
+    <activeProfile>bgee-database-root</activeProfile>
+    ...
+  </activeProfiles>
+  ...
+</settings>
+
+```
+
+* If the MySQL server used for running integration tests is not on your machine, or does not use the default port, you should provide the JDBC connection URL to connect to the server. The property is `bgee.jdbc.connectionURL`. Default value is `jdbc:mysql://127.0.0.1/`. Note that this URL should not contain any database name or properties, and should be solely defined for MySQL (needs to start with `jdbc:mysql`, do not parameterize log4jdbc here for instance). Example:
+
+```
+mvn verify -Dbgee.jdbc.connectionURL=jdbc:mysql://myOtherHost/
+``` 
