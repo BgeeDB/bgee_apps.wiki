@@ -16,6 +16,34 @@ The project is currently configured to be compiled in Java 7, because we have no
 
 Install [Maven](http://maven.apache.org/) (`mvn` command in terminal).  Any non-prehistoric version should be fine.
 
+### Eclipse
+
+Recommended IDE is Eclipse: 
+
+* Install Eclipse IDE for Java EE Developers (see [Eclipse download page](http://www.eclipse.org/downloads/))
+
+* Install [m2e](http://www.eclipse.org/m2e/) (a connector between Maven and Eclipse)
+
+* Import the Bgee project: 
+  * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
+  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (<code>BGEE_APPS_HOME</code>, <code>bgee-core</code>, <code>bgee-dao-api</code>, <code>bgee-dao-sql</code>, <code>bgee-pipeline</code>, and <code>bgee-webapp</code>), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
+
+#### Troubleshooting
+
+* If you have never built the project from the command line yet, Eclipse will complain about missing dependencies (because they are not in the central Maven repository; they are automatically installed when building the project from the command line): 
+  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory); 
+  * then, in Eclipse, you can right click on the module, and select `Maven` > `Update project`, and check `Force Update of Snapshot/Releases`.
+
+* If Eclipse complains about not finding a compiler for Java 7, you can point to your Java 7 home. Go to `Preferences` > `Java` > `Installed JREs`, and edit the values for `Java SE 7`.
+
+### MySQL
+
+If you want to be able to run integration tests (not mandatory), you need to install a local MySQL database, version >= 5.6. 
+
+## Configuration/Installation
+
+### Maven 
+
 #### Minimal configuration
 
 (Note: remove this step after moving to Java 8)
@@ -80,26 +108,60 @@ Install [Maven](http://maven.apache.org/) (`mvn` command in terminal).  Any non-
 
 ```
 
-### Eclipse
+#### Build the project
 
-Recommended IDE is Eclipse: 
+* To build the entire project, running all tests, go to the root directory of the project (denoted as `BGEE_APPS_HOME`), and run the command: 
 
-* Install Eclipse IDE for Java EE Developers (see [Eclipse download page](http://www.eclipse.org/downloads/))
+```
+mvn clean install
+```
 
-* Install [m2e](http://www.eclipse.org/m2e/) (a connector between Maven and Eclipse)
+* To skip the integration tests (that need a local MySQL database, and to configure a `settings.xml` file, see configuration section above), but run the unit tests: 
 
-* Import the Bgee project: 
-  * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
-  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (<code>BGEE_APPS_HOME</code>, <code>bgee-core</code>, <code>bgee-dao-api</code>, <code>bgee-dao-sql</code>, <code>bgee-pipeline</code>, and <code>bgee-webapp</code>), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
+```
+mvn clean install -DskipITs
+```
 
-#### Troubleshooting
+* To build only specific modules: 
 
-* If you have never built the project from the command line yet, Eclipse will complain about missing dependencies (because they are not in the central Maven repository; they are automatically installed when building the project from the command line): 
-  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory); 
-  * then, in Eclipse, you can right click on the module, and select `Maven` > `Update project`, and check `Force Update of Snapshot/Releases`.
+```
+mvn clean install --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
+```
 
-* If Eclipse complains about not finding a compiler for Java 7, you can point to your Java 7 home. Go to `Preferences` > `Java` > `Installed JREs`, and edit the values for `Java SE 7`.
+* To skip all tests (both unit and integration): 
 
-### MySQL
+```
+mvn clean install -DskipTests 
+```
 
-If you want to be able to run integration tests (not mandatory), you need to install a local MySQL database, version >= 5.6. 
+#### Tips
+
+The order of the phases of the maven build cycle is: `validate`, `compile`, `test`, `package`, `integration-test`, `verify`, `install`, `deploy`. If you launch a phase, all previous phases will be executed. So: 
+
+* if you want to run only unit tests, use: 
+
+```
+mvn clean test
+```
+
+* if you want to package the applications (as jar or war file depending on the module): 
+
+```
+mvn clean package
+```
+
+* if you want to run integration tests: 
+
+```
+mvn clean verify
+```
+
+As you can see from the order of the phases, this command would also execute unit tests, and package the applications.
+
+* if you want to install the applications in your local repository, to be used as dependency: 
+
+```
+mvn clean install
+```
+
+Based on the order of the phases, this command would execute unit tests, and integration tests. Note that we have attached the generation of the javadoc and of the source jar to this `install` phase.
