@@ -62,7 +62,7 @@ Without demonstrating all the features of these classes, there notably exist hel
 
 The javascript files are stored in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/`. This directory contains the Bgee javascript files, while the sub-directory `lib/` contains libraries, such as jQuery or AngularJS. In Eclipse, these files appear under `Deployed Resources` > `webapp`. 
 
-Some files are always included in all pages, others are specific to a given type of pages (e.g., download files pages, documentation pages, topAnat pages).
+Some files are always included in all pages, others are specific to a given type of pages (e.g., download files pages, documentation pages, topAnat pages). These javascript files to be included are defined in the HTML view layer of the Java application, by the `includeJs` method of each class implementing a HTML view.
 
 Files always included: 
 
