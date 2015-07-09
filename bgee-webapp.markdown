@@ -1,0 +1,1 @@
+This page documents the use of the module `bgee-webapp`.
