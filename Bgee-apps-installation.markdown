@@ -221,3 +221,22 @@ Based on the order of the phases, this command would execute unit tests, and int
   * then, in Eclipse, you can right click on the module, and select `Maven` > `Update project`, and check `Force Update of Snapshot/Releases`.
 
 * If Eclipse complains about not finding a compiler for Java 7, you can point to your Java 7 home. Go to `Preferences` > `Java` > `Installed JREs`, and edit the values for `Java SE 7`.
+
+* After updating a `pom.xml`, or a repository, etc, a simple "refresh" in Eclipse might not be sufficient. In that case, right click on the project, `Maven` > `Update project`. Check `Force update of Snapshots/Releases` if you use snapshot dependencies (we do).
+
+* If a modification of the source code of a module is not seen in another module, it is because we disabled workspace resolution in Eclipse. You need to compile the source code and make it available in the local Maven repository each time you want the changes to be reflected (see Maven tips for a command skipping tests, javadoc, and to target only a specific module).
+
+* If a library present in the Maven local repository is not seen in Eclipse: `Window` > `Show View` > `Other`. Select `Maven repositories`. From the new view, right click on the Local repository and select `Rebuild index`. If the option is not available, turn on the option `Full index enabled`. Do the same for all `bgee-local-repository` listed under `Project repository`.
+
+* If modifications of a library in the Bgee m2 local repository is not seen by the project, check that you don't have also the dependency in your maven default repository (`~/.m2/repository/`), as it would override the version in the Bgee local repository.
+
+* If a class of a library in the bgee m2 local repository is not seen by the project, it might also be because the workspace resolution is turned on, the project corresponding to the library exists in the workspace, but not the class you try to use (while the class does exist in the library in the repository). In that case, turn off workspace resolution.
+
+### Eclipse tips
+
+* To launch a Maven build from Eclipse, select `Run configuration` > `Maven Build` from the left menu. 
+
+* To change an already existing project into a maven project, right click on the project > `Configure` > `Convert to Maven Project`.
+
+
+
