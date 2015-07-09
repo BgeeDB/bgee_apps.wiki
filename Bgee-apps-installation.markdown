@@ -14,13 +14,13 @@ The project is currently configured to be compiled in Java 7, because we have no
 
 ### Maven
 
-Install [Maven](http://maven.apache.org/) (any non-prehistoric version should be fine)
+Install [Maven](http://maven.apache.org/) (`mvn` command in terminal).  Any non-prehistoric version should be fine.
 
 #### Minimal configuration
 
 (Note: remove this step after moving to Java 8)
 
-* Bgee is currently built using Java 7 (see Java section), so you need to define properties to indicate where your Java 7 home is on your computer (these properties are then used in the Bgee Maven configuration file, `bgee-apps-root/pom.xml`). 
+* Bgee is currently built using Java 7 (see Java section), so you need to define properties to indicate where your Java 7 home is on your computer (these properties are then used in the Bgee Maven configuration file, `BGEE_APPS_HOME/pom.xml`). 
 
 * To do so, you need to edit a `settings.xml` configuration file, either in your `~/.m2` directory, or in the `MAVEN_HOME/conf` directory (e.g., `/usr/share/maven/conf`). Such a file should already exist in these directories.
 
@@ -90,7 +90,15 @@ Recommended IDE is Eclipse:
 
 * Import the Bgee project: 
   * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
-  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (<code>bgee-apps</code>, <code>bgee-core</code>, <code>bgee-dao-api</code>, <code>bgee-dao-sql</code>, <code>bgee-pipeline</code>, and <code>bgee-webapp</code>), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
+  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (<code>BGEE_APPS_HOME</code>, <code>bgee-core</code>, <code>bgee-dao-api</code>, <code>bgee-dao-sql</code>, <code>bgee-pipeline</code>, and <code>bgee-webapp</code>), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
+
+#### Troubleshooting
+
+* If you have never built the project from the command line yet, Eclipse will complain about missing dependencies (because they are not in the central Maven repository; they are automatically installed when building the project from the command line): 
+  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory); 
+  * then, in Eclipse, you can right click on the module, and select `Maven` > `Update project`, and check `Force Update of Snapshot/Releases`.
+
+* If Eclipse complains about not finding a compiler for Java 7, you can point to your Java 7 home. Go to `Preferences` > `Java` > `Installed JREs`, and edit the values for `Java SE 7`.
 
 ### MySQL
 
