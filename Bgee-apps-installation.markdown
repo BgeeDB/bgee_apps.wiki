@@ -1,4 +1,21 @@
-WORK IN PROGRESS
+Table of content: 
+* [Environment](#environment)
+  * [Git](#Git)
+  * [Java](#Java)
+  * [Maven](#Maven)
+  * [Eclipse](#Eclipse)
+  * [MySQL](#MySQL) (not mandatory)
+* [Configuration/Installation](#configuration-installation)
+  * [Maven: minimal configuration](#minimal-configuration)
+  * [Maven: build the project](#build-the-project)
+  * [Eclipse: import project](#Eclipse-import)
+* [Troubleshooting/Tips](#troubleshooting-tips)
+  * [Maven: troubleshooting](#maven-troubleshooting)
+  * [Maven: tips](#maven-tips)
+  * [Eclipse: troubleshooting](#eclipse-troubleshooting)
+  * [Eclipse: tips](#eclipse-tips)
+* [Advanced configuration](#advanced-configuration)
+  * [Maven](#bgee-maven-project)
 
 ## Environment
 
@@ -92,7 +109,7 @@ mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-webapp
 
 (See more command examples in the `Tips` section)
 
-### Eclipse 
+### Eclipse import
 
 First, make sure to have followed the `Minimal configuration` step for Maven. Then, import the Bgee project: 
 
