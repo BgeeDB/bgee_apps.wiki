@@ -27,7 +27,7 @@ The Bgee application is versioned using [Git](https://git-scm.com/). Version >= 
 
 You need to install a JDK version 7, see [JDK download page](http://www.oracle.com/technetwork/java/javase/downloads/index.html), the JDK 7 is down the page. 
 
-The project is currently configured to be compiled in Java 7, because we have not yet installed Java 8 on all our servers. So you absolutely need a JDK 7. See Maven configuration below for more information.
+The project is currently configured to be compiled in Java 7, because we have not yet installed Java 8 on all our servers. So you absolutely need a JDK 7. See [Maven configuration](#minimal-configuration) for more information.
 
 ### Maven
 
@@ -53,7 +53,7 @@ If you want to be able to run integration tests (not mandatory), you need to ins
 
 (Note: remove this step after moving to Java 8)
 
-* Bgee is currently built using Java 7 (see Java section), so you need to define properties to indicate where your Java 7 home is on your computer (these properties are then used in the Bgee Maven configuration file, `BGEE_APPS_HOME/pom.xml`). 
+* Bgee is currently built using Java 7 (see [Java section](#java)), so you need to define properties to indicate where your Java 7 home is on your computer (these properties are then used in the Bgee Maven configuration file, `BGEE_APPS_HOME/pom.xml`). 
 
 * To do so, you need to edit a `settings.xml` configuration file, either in your `~/.m2` directory, or in the `MAVEN_HOME/conf` directory (e.g., `/usr/share/maven/conf`). Such a file should already exist in these directories.
 
@@ -107,11 +107,11 @@ mvn clean install -Dmaven.javadoc.skip=true
 mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-webapp
 ```
 
-(See more command examples in the `Tips` section)
+(See more command examples in the [Maven tips section](#maven-tips))
 
 ### Eclipse import
 
-First, make sure to have followed the `Minimal configuration` step for Maven. Then, import the Bgee project: 
+First, make sure to have followed the [minimal configuration step](#minimal-configuration) for Maven. Then, import the Bgee project: 
 
 * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
 * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (`BGEE_APPS_HOME`, `bgee-core`, `bgee-dao-api`, `bgee-dao-sql`, `bgee-pipeline`, and `bgee-webapp`), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
