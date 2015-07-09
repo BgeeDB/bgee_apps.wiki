@@ -10,10 +10,10 @@ This page documents the use of the module `bgee-webapp`.
 
 ### Maven WAR file build
 
-* Build the webapp and all the modules it depends on, to generate the Bgee webapp WAR file in `BGEE_APPS_HOME/bgee-webapp/target/`. To create the WAR file skipping integration tests and javadoc generation: 
+* Build the webapp and all the modules it depends on, to generate the Bgee webapp WAR file in `BGEE_APPS_HOME/bgee-webapp/target/`. To create the WAR file, skipping integration tests and javadoc generation: 
 
 ```
-mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
+mvn clean install -DskipITs -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
 ```
 
 (If the other modules were not modified, you can only build the `bgee-webapp` module if you want)
@@ -47,9 +47,14 @@ The view is responsible for generating the response from server. The Bgee webapp
 
 The class used to communicate between the `controller` and `view` layers is `org.bgee.controller.RequestParameters`. This class is responsible for extracting parameters from URLs (used in the `controller` layer), or for generating URLs based on provided parameters (mostly used in the `view` layer). 
 
-The accepted parameters are defined in the class `org.bgee.controller.URLParameters`. An instance of this class holds the accepted parameters, represented by objects of type `org.bgee.controller.URLParameters.Parameter`. They allow to define the types of accepted parameters, their format, max allowed length, etc.
+Without demonstrating all the features of this class, there notably exist helper getter/setter methods used to access the most common parameters. Notably: 
 
-A `RequestParameters` relies on an `URLParameters` instance to read/write valid parameters in URLs. This means that a new type of `URLParameters` can be easily injected if needed, to change the properties of valid parameters as needed, to be used by a `RequestParameters`.
+* `getPage`/`setPage`: get/set the 'page' parameter, allowing to specify which `Page Controller` should handle the query.
+* `isTheHomePage`, `isADownloadPageCategory`, `isATopAnatPageCategory`, ...
+* `getAction`/`setAction`: get/set the 'action' parameter, allowing to specify the action to be performed by the `Page Controller` handling the query.
+* `isAnAjaxRequest`: allows to determine whether the request received by the server comes from an AJAX query.
+* `setDisplayType`: set the 'display type' parameter, allowing to specify which view should generate the response from server. 
+* `isXmlDisplayType`, `isJsonDisplayType`, `isCsvDisplayType`, `isTsvDisplayType` allows to test which 'display type' was requested, defining which view should generate the response from server. 
 
 ### Javascript layout
 
