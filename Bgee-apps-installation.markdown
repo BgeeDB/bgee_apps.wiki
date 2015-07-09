@@ -26,7 +26,7 @@ Recommended IDE is Eclipse:
 
 ### MySQL
 
-If you want to be able to run integration tests (not mandatory), you need to install a local MySQL database, version >= 5.6. 
+If you want to be able to run integration tests (not mandatory), you need to install a MySQL database somewhere, version >= 5.6. 
 
 ## Configuration/Installation
 
@@ -70,7 +70,7 @@ If you want to be able to run integration tests (not mandatory), you need to ins
 
 * You can build and use the Bgee Maven project with no further configuration, but, if you'd like to run integration tests, you need an additional configuration (note: you will still be able to run unit tests in any case; but integration tests depend on the machine environment, this is why you need to add a configuration in your `settings.xml` file).
 
-* For these integration tests, you will need a local MySQL database running, and you need to provide the root username and password in your `settings.xml`: 
+* For these integration tests, you will need a MySQL database running, and you need to provide the root username and password in your `settings.xml`: 
 
 ```xml
 <settings>
@@ -104,15 +104,23 @@ If you want to be able to run integration tests (not mandatory), you need to ins
 mvn clean install
 ```
 
-* To skip the integration tests (that need a local MySQL database, and to configure a `settings.xml` file, see configuration section above), but run the unit tests: 
+* To skip the integration tests (that need by default a local MySQL database running, and to configure a `settings.xml` file, see configuration section above), but to run the unit tests: 
 
 ```
 mvn clean install -DskipITs
 ```
 
-(See more command examples in the `Tips` section below)
+(See more command examples in the `Tips` section below, notably how to run integration tests using a distant MySQL server)
 
-#### Troubleshooting
+### Eclipse 
+
+* Import the Bgee project: 
+  * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
+  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (`BGEE_APPS_HOME`, `bgee-core`, `bgee-dao-api`, `bgee-dao-sql`, `bgee-pipeline`, and `bgee-webapp`), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
+
+## Troubleshooting/Tips
+
+### Maven troubleshooting
 
 * If you have the error: 
 
@@ -122,13 +130,7 @@ Unable to find javadoc command: The environment variable JAVA_HOME is not correc
 
 Just set your JAVA_HOME (on Mac: `export JAVA_HOME=$(/usr/libexec/java_home)`) 
 
-* If you have never built the entire project yet (use of `--projects` option to build only specific modules), Maven might complain about missing dependencies when building a specific module; this is because they are not in the central Maven repository, they are automatically installed when building the root project `BGEE_APPS_HOME`, not when building some specific modules: 
-  * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run: 
-
-```
-# you really need to run it from that directory
-./mvn-install-file.sh 
-```
+* If you have never built the entire project yet (use of `--projects` option to build only specific modules), Maven might complain about missing dependencies when building a specific module. Go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory). This is because they are not in the central Maven repository, they are automatically installed when building the root project `BGEE_APPS_HOME`, not when building some specific modules.
 
 * If you get an `OutOfMemory` error, you need to increase the java heap space, through the `MAVEN_OPTS` var, that allows to provide options to the JVM. For instance, use:
 
@@ -138,9 +140,9 @@ Just set your JAVA_HOME (on Mac: `export JAVA_HOME=$(/usr/libexec/java_home)`)
 
 This cannot be done in the pom.xml, because the JVM is already started when the pom.xml is read. It is possible to configure the maven-surefire-plugin in the pom.xml, to increase heap space for unit tests, but then the build after unit tests might fail with an OutOfMemory error.
 
-This should be required only if you run the build on a machine with low memory. 
+This should be required only if you run the build on a machine with low memory.
 
-#### Tips
+### Maven tips
 
 * To build only specific modules: 
 
@@ -172,7 +174,17 @@ mvn clean install -Dmaven.javadoc.skip=true
 mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
 ```
 
-The order of the phases of the maven build cycle is: `validate`, `compile`, `test`, `package`, `integration-test`, `verify`, `install`, `deploy`. If you launch a phase, all previous phases will be executed. So: 
+#### MySQL server for tests
+
+If the MySQL server used for running integration tests is not on your machine, or does not use the default port, you should provide the JDBC connection URL to connect to the server. The property is `bgee.jdbc.connectionURL`. Default value is `jdbc:mysql://127.0.0.1/`. Note that this URL should not contain any database name or properties, and should be solely defined for MySQL (needs to start with `jdbc:mysql`, do not parameterize log4jdbc here for instance). Example:
+
+```
+mvn verify -Dbgee.jdbc.connectionURL=jdbc:mysql://myOtherHost/
+``` 
+
+#### Explanations about Maven phases 
+
+Note: the order of the phases of the maven build cycle is: `validate`, `compile`, `test`, `package`, `integration-test`, `verify`, `install`, `deploy`. If you launch a phase, all previous phases will be executed. So: 
 
 * if you want to run only unit tests, use: 
 
@@ -202,13 +214,7 @@ mvn clean install
 
 Based on the order of the phases, this command would execute unit tests, and integration tests. Note that we have attached the generation of the javadoc and of the source jar to this `install` phase.
 
-### Eclipse 
-
-* Import the Bgee project: 
-  * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
-  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (`BGEE_APPS_HOME`, `bgee-core`, `bgee-dao-api`, `bgee-dao-sql`, `bgee-pipeline`, and `bgee-webapp`), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
-
-#### Troubleshooting
+### Eclipse troubleshooting 
 
 * If you have never built the project from the command line yet, Eclipse will complain about missing dependencies (because they are not in the central Maven repository; they are automatically installed when building the project from the command line): 
   * go to the directory `BGEE_APPS_HOME/m2_local_repository/` and run the script `mvn-install-file.sh` (you really need to run it from that directory); 
