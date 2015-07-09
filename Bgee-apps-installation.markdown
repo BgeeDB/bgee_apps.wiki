@@ -79,3 +79,19 @@ Install [Maven](http://maven.apache.org/) (any non-prehistoric version should be
 </settings>
 
 ```
+
+### Eclipse
+
+Recommended IDE is Eclipse: 
+
+* Install Eclipse IDE for Java EE Developers (see [Eclipse download page](http://www.eclipse.org/downloads/))
+
+* Install [m2e](http://www.eclipse.org/m2e/) (a connector between Maven and Eclipse)
+
+* Import the Bgee project: 
+  * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
+  * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (<code>bgee-apps</code>, <code>bgee-core</code>, <code>bgee-dao-api</code>, <code>bgee-dao-sql</code>, <code>bgee-pipeline</code>, and <code>bgee-webapp</code>), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
+
+### MySQL
+
+If you want to be able to run integration tests (not mandatory), you need to install a local MySQL database, version >= 5.6. 
