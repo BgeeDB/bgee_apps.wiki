@@ -4,7 +4,7 @@ Table of content:
   * [Java](#java)
   * [Maven](#maven)
   * [Eclipse](#eclipse)
-  * [MySQL](#mySQL) (not mandatory)
+  * [MySQL](#mysql) (not mandatory)
 * [Configuration/Installation](#configuration-installation)
   * [Maven: minimal configuration](#minimal-configuration)
   * [Maven: build the project](#build-the-project)
