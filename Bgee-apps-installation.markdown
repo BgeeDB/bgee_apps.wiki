@@ -85,7 +85,7 @@ mvn clean install
 
 ### Eclipse 
 
-Import the Bgee project: 
+First, make sure to have followed the `Minimal configuration` step for Maven. Then, import the Bgee project: 
 
 * in the Eclipse menu: `File` > `Import` > `Maven` > `Existing Maven Projects`; select the root directory of bgee-apps. That's it.
 * By default, we have disabled workspace resolution for Maven dependencies. Keep it that way (do not commit changes in the Eclipse configuration files versioned by Git). To verify this setting, in Eclipse you can right click on each Bgee Maven module (`BGEE_APPS_HOME`, `bgee-core`, `bgee-dao-api`, `bgee-dao-sql`, `bgee-pipeline`, and `bgee-webapp`), and select: `Maven` > `Disable workspace resolution`. If you see `Enable workspace resolution`, then it's fine.
