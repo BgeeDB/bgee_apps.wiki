@@ -75,8 +75,8 @@ If you want to be able to run integration tests (not mandatory), you need to ins
 mvn clean install -DskipITs -Dmaven.javadoc.skip=true
 ```
 
-(integration tests require by default a local MySQL database running, and to follow the advanced configuration steps;
-Javadoc generation requires to have both JDK 7 and JDK 8 intalled; I won't go into details here, but we will completely move to Java 8 soon anyway)
+(Integration tests require by default a local MySQL database running, and to follow the advanced configuration steps; however, unit tests will still be run using this command.
+Javadoc generation requires to have both JDK 7 and JDK 8 intalled; I won't go into details here, but we will completely move to Java 8 soon anyway, this will avoid this problem)
 
 * To build the entire project, running all tests, skipping javadoc:  
 
@@ -84,7 +84,7 @@ Javadoc generation requires to have both JDK 7 and JDK 8 intalled; I won't go in
 mvn clean install -Dmaven.javadoc.skip=true
 ```
 
-* Super-combo-lazy command, skipping all tests, javadoc generation, and building only the module `bgee-webapp`: 
+* Super-combo-lazy command, skipping all tests (even the unit tests), javadoc generation, and building only the module `bgee-webapp`: 
 
 ```
 mvn clean install -DskipTests -Dmaven.javadoc.skip=true --projects bgee-webapp
