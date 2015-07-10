@@ -1,6 +1,21 @@
-WORK IN PROGRESS
+This page documents the use of the module `bgee-webapp`. Table of content: 
 
-This page documents the use of the module `bgee-webapp`.
+* [Deploy webapp on server](#deploy-webapp-on-server)
+  * [configuration](#configuration)
+  * [Maven WAR file build](#maven-war-file-build)
+  * [Eclipse embedded deployment](#eclipse-embedded-deployment)
+* [Java layout](#java-layout)
+  * [Introduction](#java-layout)
+  * [Request parameters](#request-parameters)
+  * [View layer](#view-layer)
+  * [Controller layer](#view-layer)
+  * [Bgee properties](#bgee-properties)
+* [Javascript layout](#javascript-layout)
+  * [Introduction](#javascript-layout)
+  * [Common events and vars](#common-events-and-vars)
+  * [Request parameters](#js-request-parameters)
+  * [Bgee properties](#js-bgee-properties)
+* [CSS layout](#css-layout)
 
 ## Deploy webapp on server
 
@@ -81,7 +96,7 @@ For these parameters (and for others), there exist helper methods to get/set the
 
 There are other such helper methods available. In any case, `RequestParameters` can read/write values for any `Parameter`, even in the absence of helper methods, see the methods `getValues`, `gertFirstValue`, `addValue`, `resetValues`.
 
-#### View
+#### View layer
 
 ##### Basic details
 
@@ -124,7 +139,7 @@ DownloadDisplay view = factory.getDownloadDisplay();
 view.displayDownloadHomePage();
 ```
 
-#### Controller
+#### Controller layer
 
 ##### Basic details
 
@@ -152,6 +167,10 @@ if (rp.isTheHomePage()) {
 This `RequestParameters` object loaded by the `FrontController` is used to determine which `Page Controller` should be used, by reading the 'page' parameter (see request parameters section). There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent` and implements a `processRequest` method. 
 
 The `RequestParameters` object loaded by the `FrontController` is also used to determine the action to be performed by the `Page Controller`, through the 'action' parameter, and to choose which view should be used to render the data, through the 'display type' parameter (see request parameters section).
+
+#### Bgee properties
+
+`To be written.`
 
 ### Javascript layout
 
@@ -229,7 +248,7 @@ For these parameters (and for others), there exist helper methods to get/set the
 
 There are other such helper methods available. In any case, `requestParameters` can read/write values for any `Parameter`, even in the absence of helper methods, see the methods `getValues`, `gertFirstValue`, `addValue`, `resetValues`.
 
-#### Bgee properties
+#### JS Bgee properties
 
 A class is used to store the properties specific to the Bgee webapp, the class `bgeeProperties`, stored in the file `bgeeproperties.js`. This notably defines the `host` and `path` parameters to generate URLs and perform AJAX queries. By default, they are the `host` and `path` of the webapp that generated the page (`location.host` and `location.pathname`), but they could be easily changed to perform queries to a different server (see the `getRequestURL` method of the class `requestParameters`).
 
