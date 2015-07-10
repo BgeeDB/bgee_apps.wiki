@@ -59,11 +59,26 @@ For these parameters (and for others), there exist helper methods to get/set the
 
 There are other such helper methods available. In any case, `RequestParameters` can read/write values for any `Parameter`, even in the absence of helper methods, see the methods `getValues`, `gertFirstValue`, `addValue`, `resetValues`.
 
+Example: 
+
+```java
+//retrieve parameters from an HttpServletRequest, request
+RequestParameters rp = new RequestParameters(request, new URLParameters(), BgeeProperties.getBgeeProperties(), true, "&");
+rp.getPage();
+rp.getAction();
+
+//set parameters to generate an URL
+RequestParameters urlGenerator = new RequestParameters(new URLParameters(), BgeeProperties.getBgeeProperties(), true, "&");
+urlGenerator.setPage(RequestParameters.PAGE_DOWNLOAD);
+urlGenerator.setAction(RequestParameters.ACTION_DOWLOAD_PROC_VALUE_FILES);
+urlGenerator.getRequestURL();
+```
+
 #### Controller
 
 The main class of the `controller` layer is `org.bgee.controller.FrontController`. All requests to the server are channeled through this class. The responsibility of this class is notably to determine which `Page Controller` should handle the request, and to delegate the processing of this request to it. 
 
-There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent`. A `Page Controller` is selected from the request through the 'page' parameter (see request parameters section).
+There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent` and implements a `processRequest` method. A `Page Controller` is selected from the request through the 'page' parameter (see request parameters section).
 
 The action to be performed by the `Page Controller` is specified through the 'action' parameter. The view to be used to render the data is specified through the 'display type' parameter (see request parameters section).
 
