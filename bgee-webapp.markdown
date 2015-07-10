@@ -8,7 +8,7 @@ This page documents the use of the module `bgee-webapp`. Table of content:
   * [Introduction](#java-layout)
   * [Request parameters](#request-parameters)
   * [View layer](#view-layer)
-  * [Controller layer](#view-layer)
+  * [Controller layer](#controller-layer)
   * [Bgee properties](#bgee-properties)
 * [Javascript layout](#javascript-layout)
   * [Introduction](#javascript-layout)
