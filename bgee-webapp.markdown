@@ -45,16 +45,14 @@ mvn clean install -DskipITs -Dmaven.javadoc.skip=true --projects bgee-dao-api,bg
   * In the menu `Window` > `Show View` > `Servers`. In this new view you can stop and relaunch the server, without having a new browser window opening each time.
   * Often, when modifying static files, such as javascript or css files, Eclipse does not rebuild the module, and the modifications are not seen after relaunching the server. In that case, right click on the module `bgee-webapp`, `Refresh`, then launch the server.
 
-## Module layout
-
-### Java layout
+## Java layout
 
 The Bgee applications follow a MVC pattern. The module `bgee-webapp` contains the `controller` and `view` layers, while the `model` layer is developed as a distinct API in the module `bgee-core`.
 
 
-#### Request parameters
+### Request parameters
 
-##### Basic details
+#### Basic details
 
 A class is used to communicate between the `controller` and the `view` layers of `bgee-webapp`: `org.bgee.controller.RequestParameters`. This class is responsible for: i) extracting parameters from URLs, or, more precisely, from `HttpServletRequest` objects (feature used in the `controller` layer); ii) generating URLs based on provided parameters (feature mostly used in the `view` layer, see the `getRequestURL` methods). 
 
@@ -76,7 +74,7 @@ urlGenerator.setAction(RequestParameters.ACTION_DOWLOAD_PROC_VALUE_FILES);
 urlGenerator.getRequestURL();
 ```
 
-##### More details
+#### More details
 
 The class `org.bgee.controller.URLParameters` stores the allowed parameters, and the order in which they should be stored in URLs. These parameters are represented as objects of the class `org.bgee.controller.URLParameters.Parameter`, allowing to define their type, accepted format, max length, etc. These parameters are then used by `RequestParameters` objects to read/write parameters in URLs. 
 
@@ -96,9 +94,9 @@ For these parameters (and for others), there exist helper methods to get/set the
 
 There are other such helper methods available. In any case, `RequestParameters` can read/write values for any `Parameter`, even in the absence of helper methods, see the methods `getValues`, `gertFirstValue`, `addValue`, `resetValues`.
 
-#### View layer
+### View layer
 
-##### Basic details
+#### Basic details
 
 The `view` layer is responsible for generating responses from the server. The Bgee webapp can generate responses of several types: html, xml, json, csv/tsv. Each of these types correspond to a specific package, with a specific factory, and specific view implementations: `org.bgee.view.html`, `org.bgee.view.xml`, `org.bgee.view.json`, `org.bgee.view.dsv`.
 
@@ -121,7 +119,7 @@ this.writeln(
         + "}}");
 ```
 
-##### More details
+#### More details
 
 The `view` layer uses an abstract factory pattern to provide requested views. To obtain a view, it is necessary: 
 
@@ -139,9 +137,9 @@ DownloadDisplay view = factory.getDownloadDisplay();
 view.displayDownloadHomePage();
 ```
 
-#### Controller layer
+### Controller layer
 
-##### Basic details
+#### Basic details
 
 The main class of the `controller` layer is `org.bgee.controller.FrontController`. All requests to the server are channeled through this class. The responsibility of this class is notably to determine which `Page Controller` should handle the request, and to delegate the processing of this request to it. 
 
@@ -162,17 +160,17 @@ if (rp.isTheHomePage()) {
 }
 ```
 
-##### More details
+#### More details
 
 This `RequestParameters` object loaded by the `FrontController` is used to determine which `Page Controller` should be used, by reading the 'page' parameter (see request parameters section). There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent` and implements a `processRequest` method. 
 
 The `RequestParameters` object loaded by the `FrontController` is also used to determine the action to be performed by the `Page Controller`, through the 'action' parameter, and to choose which view should be used to render the data, through the 'display type' parameter (see request parameters section).
 
-#### Bgee properties
+### Bgee properties
 
 `To be written.`
 
-### Javascript layout
+## Javascript layout
 
 The javascript files are stored in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/`. This directory contains the Bgee javascript files, while the sub-directory `lib/` contains libraries, such as jQuery or AngularJS. In Eclipse, these files appear under `Deployed Resources` > `webapp`. 
 
@@ -180,7 +178,7 @@ Some files are always included in all pages, others are specific to a given type
 
 The files always included are: `bgeeproperties.js`, `urlparameters.js`, `requestparameters.js`, and `common.js` (in that order). (Note that all these files could be automatically merged into a single JS file for building the WAR file, using a Maven plugin)
 
-#### Common events and vars
+### Common events and vars
 
 `common.js` is the file responsible for loading the features needed on all pages (e.g., mouseover on header menu), and loading some prototype extensions.
 
@@ -189,9 +187,9 @@ It also loads two global vars:
 * `GLOBAL_PROPS`, which is a `bgeeProperties` object, allowing to retrieve Bgee specific properties (see Bgee properties section). This `GLOBAL_PROPS` object is notably used by `requestParameters` objects to generate URLs (see request parameters section), and allows to easily make changes impacting the whole application (e.g., cross-domain AJAX queries to a test server). 
 * `CURRENT_REQUEST`, which is a `requestParameters` object, allowing to retrieve all valid parameters present in the URL at page loading (see request parameters section). This allows to retrieve the original parameters, even if the URL is modified after page loading. 
 
-#### JS request parameters
+### JS request parameters
 
-##### Basic details
+#### Basic details
 
 A class is used to read/write parameters in URL, the class `requestParameters`, defined in the file `requestparameters.js`.
 
@@ -228,7 +226,7 @@ var rp = new requestParameters(window.location.search + window.location.hash);
 rp.getPage();
 rp.getAction();
 ```
-##### More details
+#### More details
 
 The principles are exactly the same as for the Java layout. This part is mostly duplicated from the Java section. 
 
@@ -248,11 +246,11 @@ For these parameters (and for others), there exist helper methods to get/set the
 
 There are other such helper methods available. In any case, `requestParameters` can read/write values for any `Parameter`, even in the absence of helper methods, see the methods `getValues`, `gertFirstValue`, `addValue`, `resetValues`.
 
-#### JS Bgee properties
+### JS Bgee properties
 
 A class is used to store the properties specific to the Bgee webapp, the class `bgeeProperties`, stored in the file `bgeeproperties.js`. This notably defines the `host` and `path` parameters to generate URLs and perform AJAX queries. By default, they are the `host` and `path` of the webapp that generated the page (`location.host` and `location.pathname`), but they could be easily changed to perform queries to a different server (see the `getRequestURL` method of the class `requestParameters`).
 
-### CSS layout
+## CSS layout
 
 The CSS files are stored in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/css/`. In Eclipse, these files appear under `Deployed Resources` > `webapp`.
 
