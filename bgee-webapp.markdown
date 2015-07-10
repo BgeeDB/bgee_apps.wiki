@@ -233,7 +233,7 @@ There are other such helper methods available. In any case, `requestParameters` 
 
 A class is used to store the properties specific to the Bgee webapp, the class `bgeeProperties`, stored in the file `bgeeproperties.js`. This notably defines the `host` and `path` parameters to generate URLs and perform AJAX queries. By default, they are the `host` and `path` of the webapp that generated the page (`location.host` and `location.pathname`), but they could be easily changed to perform queries to a different server (see the `getRequestURL` method of the class `requestParameters`).
 
-### CSS layout
+### CSS layout
 
 The CSS files are stored in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/css/`. In Eclipse, these files appear under `Deployed Resources` > `webapp`.
 
