@@ -80,7 +80,7 @@ The class `org.bgee.controller.URLParameters` stores the allowed parameters, and
 
 The notable allowed parameters defined in `URLParameters` are returned by the methods: 
 
-* `getParamPage`: return the `Parameter` object representing the 'page' parameter, allowing to specify which `Page Controller` should handle the query (see Controller section below).
+* `getParamPage`: return the `Parameter` object representing the 'page' parameter, allowing to specify which `Page Controller` should handle the query (see [Controller section](#controller-layer)).
 * `getParamAction`: return the `Parameter` object representing the 'action' parameter, allowing to specify which action should be performed by the `Page Controller` handling the query.
 * `getParamDisplayType`:  return the `Parameter` object representing the 'display type' parameter, allowing to specify which `View` should generate the response to client (e.g., an HTML view, a JSON view).
 
@@ -143,7 +143,7 @@ view.displayDownloadHomePage();
 
 The main class of the `controller` layer is `org.bgee.controller.FrontController`. All requests to the server are channeled through this class. The responsibility of this class is notably to determine which `Page Controller` should handle the request, and to delegate the processing of this request to it. 
 
-This class notably loads a `RequestParameters` object from the current `HttpServletRequest` received, that is used to read the parameters from the request, and that will be provided to all `Page Controller`s and all `View`s used, for them to retrieve specific parameters needed to process the request. See request parameters section for more details about `RequestParameters`.
+This class notably loads a `RequestParameters` object from the current `HttpServletRequest` received, that is used to read the parameters from the request, and that will be provided to all `Page Controller`s and all `View`s used, for them to retrieve specific parameters needed to process the request. See [request parameters section](#request-parameters) for more details about `RequestParameters`.
 
 Example: 
 
@@ -162,9 +162,9 @@ if (rp.isTheHomePage()) {
 
 #### More details
 
-This `RequestParameters` object loaded by the `FrontController` is used to determine which `Page Controller` should be used, by reading the 'page' parameter (see request parameters section). There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent` and implements a `processRequest` method. 
+This `RequestParameters` object loaded by the `FrontController` is used to determine which `Page Controller` should be used, by reading the 'page' parameter (see [request parameters section](#request-parameters)). There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent` and implements a `processRequest` method. 
 
-The `RequestParameters` object loaded by the `FrontController` is also used to determine the action to be performed by the `Page Controller`, through the 'action' parameter, and to choose which view should be used to render the data, through the 'display type' parameter (see request parameters section).
+The `RequestParameters` object loaded by the `FrontController` is also used to determine the action to be performed by the `Page Controller`, through the 'action' parameter, and to choose which view should be used to render the data, through the 'display type' parameter (see [request parameters section](#request-parameters)).
 
 ### Bgee properties
 
@@ -184,8 +184,8 @@ The files always included are: `bgeeproperties.js`, `urlparameters.js`, `request
 
 It also loads two global vars: 
 
-* `GLOBAL_PROPS`, which is a `bgeeProperties` object, allowing to retrieve Bgee specific properties (see Bgee properties section). This `GLOBAL_PROPS` object is notably used by `requestParameters` objects to generate URLs (see request parameters section), and allows to easily make changes impacting the whole application (e.g., cross-domain AJAX queries to a test server). 
-* `CURRENT_REQUEST`, which is a `requestParameters` object, allowing to retrieve all valid parameters present in the URL at page loading (see request parameters section). This allows to retrieve the original parameters, even if the URL is modified after page loading. 
+* `GLOBAL_PROPS`, which is a `bgeeProperties` object, allowing to retrieve Bgee specific properties (see [Bgee properties section](#js-bgee-properties)). This `GLOBAL_PROPS` object is notably used by `requestParameters` objects to generate URLs (see [request parameters section](#js-request-parameters)), and allows to easily make changes impacting the whole application (e.g., cross-domain AJAX queries to a test server). 
+* `CURRENT_REQUEST`, which is a `requestParameters` object, allowing to retrieve all valid parameters present in the URL at page loading (see [request parameters section](#js-request-parameters)). This allows to retrieve the original parameters, even if the URL is modified after page loading. 
 
 ### JS request parameters
 
@@ -234,7 +234,7 @@ The class `urlParameters` (defined in the `urlparameters.js` file) stores the al
 
 The notable allowed parameters defined in `urlParameters` are returned by the methods: 
 
-* `getParamPage`: return the `Parameter` object representing the 'page' parameter, allowing to specify which `Page Controller` should handle the query (see Controller section).
+* `getParamPage`: return the `Parameter` object representing the 'page' parameter, allowing to specify which `Page Controller` should handle the query (see [Java Controller section](#controller-layer)).
 * `getParamAction`: return the `Parameter` object representing the 'action' parameter, allowing to specify which action should be performed by the `Page Controller` handling the query.
 * `getParamDisplayType`:  return the `Parameter` object representing the 'display type' parameter, allowing to specify which `View` should generate the response to client (e.g., an HTML view, a JSON view).
 
