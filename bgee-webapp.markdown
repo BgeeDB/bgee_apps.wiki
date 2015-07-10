@@ -39,7 +39,29 @@ The Bgee applications follow a MVC pattern. The module `bgee-webapp` contains th
 
 #### Request parameters
 
+##### Basic details
+
 A class is used to communicate between the `controller` and the `view` layers of `bgee-webapp`: `org.bgee.controller.RequestParameters`. This class is responsible for: i) extracting parameters from URLs, or, more precisely, from `HttpServletRequest` objects (feature used in the `controller` layer); ii) generating URLs based on provided parameters (feature mostly used in the `view` layer, see the `getRequestURL` methods). 
+
+Example: 
+
+```java
+//retrieve parameters from an HttpServletRequest object
+RequestParameters rp = new RequestParameters(request, new URLParameters(), 
+    BgeeProperties.getBgeeProperties(), true, "&");
+//read values
+rp.getPage();
+rp.getAction();
+
+//set parameters to generate an URL
+RequestParameters urlGenerator = new RequestParameters(new URLParameters(), 
+    BgeeProperties.getBgeeProperties(), true, "&");
+urlGenerator.setPage(RequestParameters.PAGE_DOWNLOAD);
+urlGenerator.setAction(RequestParameters.ACTION_DOWLOAD_PROC_VALUE_FILES);
+urlGenerator.getRequestURL();
+```
+
+##### More details
 
 The class `org.bgee.controller.URLParameters` stores the allowed parameters, and the order in which they should be stored in URLs. These parameters are represented as objects of the class `org.bgee.controller.URLParameters.Parameter`, allowing to define their type, accepted format, max length, etc. These parameters are then used by `RequestParameters` objects to read/write parameters in URLs. 
 
@@ -59,32 +81,32 @@ For these parameters (and for others), there exist helper methods to get/set the
 
 There are other such helper methods available. In any case, `RequestParameters` can read/write values for any `Parameter`, even in the absence of helper methods, see the methods `getValues`, `gertFirstValue`, `addValue`, `resetValues`.
 
+#### View
+
+##### Basic details
+
+The `view` layer is responsible for generating responses from the server. The Bgee webapp can generate responses of several types: html, xml, json, csv/tsv. Each of these types correspond to a specific package, with a specific factory, and specific view implementations: `org.bgee.view.html`, `org.bgee.view.xml`, `org.bgee.view.json`, `org.bgee.view.dsv`.
+
+All classes generating responses to client extend the class `org.bgee.view.ConcreteDisplayParent`, whatever the package they belong to is. Responses are written directly by calling its methods `writeln` and `write`. There is no use of, for instance, JSP language. 
+
 Example: 
 
 ```java
-//retrieve parameters from an HttpServletRequest, request
-RequestParameters rp = new RequestParameters(request, new URLParameters(), BgeeProperties.getBgeeProperties(), true, "&");
-rp.getPage();
-rp.getAction();
+//in a HTML view
+this.writeln("<h1>Bgee: Gene Expression Evolution</h1>");
+this.writeln("<a href='http://www.isb-sib.ch/' target='_blank' " 
+    + "title='Link to the SIB Swiss Institute of Bioinformatics'>SIB</a>");
 
-//set parameters to generate an URL
-RequestParameters urlGenerator = new RequestParameters(new URLParameters(), BgeeProperties.getBgeeProperties(), true, "&");
-urlGenerator.setPage(RequestParameters.PAGE_DOWNLOAD);
-urlGenerator.setAction(RequestParameters.ACTION_DOWLOAD_PROC_VALUE_FILES);
-urlGenerator.getRequestURL();
+//in a JSON view
+this.writeln(
+        "{\"error\": {"
+            + "\"code\": 404, "
+            + "\"message\": \"We could not understand your query, "
+            + "see details : " + message + "\""
+        + "}}");
 ```
 
-#### Controller
-
-The main class of the `controller` layer is `org.bgee.controller.FrontController`. All requests to the server are channeled through this class. The responsibility of this class is notably to determine which `Page Controller` should handle the request, and to delegate the processing of this request to it. 
-
-There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent` and implements a `processRequest` method. A `Page Controller` is selected from the request through the 'page' parameter (see request parameters section).
-
-The action to be performed by the `Page Controller` is specified through the 'action' parameter. The view to be used to render the data is specified through the 'display type' parameter (see request parameters section).
-
-#### View
-
-The `view` layer is responsible for generating responses from the server. The Bgee webapp can generate responses of several types: html, xml, json, csv/tsv. Each of these types correspond to a specific package, with a specific factory, and specific view implementations: `org.bgee.view.html`, `org.bgee.view.xml`, `org.bgee.view.json`, `org.bgee.view.dsv`.
+##### More details
 
 The `view` layer uses an abstract factory pattern to provide requested views. To obtain a view, it is necessary: 
 
@@ -94,13 +116,42 @@ The `view` layer uses an abstract factory pattern to provide requested views. To
 Example: 
 
 ```java
-//assuming that bgeeProps (of type BgeeProperties), response (of type HttpServletResponse), 
-//and requestParameters (of type RequestParameters) are already set. 
-ViewFactoryProvider provider = new ViewFactoryProvider(bgeeProps);
-ViewFactory factory = provider.getFactory(response, requestParameters);
+RequestParameters rp = new RequestParameters(request, new URLParameters(), 
+    BgeeProperties.getBgeeProperties(), true, "&");
+ViewFactoryProvider provider = new ViewFactoryProvider(BgeeProperties.getBgeeProperties());
+ViewFactory factory = provider.getFactory(response, rp);
 DownloadDisplay view = factory.getDownloadDisplay();
 view.displayDownloadHomePage();
 ```
+
+#### Controller
+
+##### Basic details
+
+The main class of the `controller` layer is `org.bgee.controller.FrontController`. All requests to the server are channeled through this class. The responsibility of this class is notably to determine which `Page Controller` should handle the request, and to delegate the processing of this request to it. 
+
+This class notably loads a `RequestParameters` object from the current `HttpServletRequest` received, that is used to read the parameters from the request, and that will be provided to all `Page Controller`s and all `View`s used, for them to retrieve specific parameters needed to process the request. See request parameters section for more details about `RequestParameters`.
+
+Example: 
+
+```java
+//in FrontController
+BgeeProperties props = BgeeProperties.getBgeeProperties();
+RequestParameters rp = new RequestParameters(request, new URLParameters(), 
+    props, true, "&");
+ViewFactory viewFactory = new ViewFactoryProvider(props).getFactory(response, rp);
+
+if (rp.isTheHomePage()) {
+    CommandHome controller = new CommandHome(response, rp, props, viewFactory);
+    controller.processRequest();
+}
+```
+
+##### More details
+
+This `RequestParameters` object loaded by the `FrontController` is used to determine which `Page Controller` should be used, by reading the 'page' parameter (see request parameters section). There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent` and implements a `processRequest` method. 
+
+The `RequestParameters` object loaded by the `FrontController` is also used to determine the action to be performed by the `Page Controller`, through the 'action' parameter, and to choose which view should be used to render the data, through the 'display type' parameter (see request parameters section).
 
 ### Javascript layout
 
