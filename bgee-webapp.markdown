@@ -161,13 +161,22 @@ Some files are always included in all pages, others are specific to a given type
 
 The files always included are: `bgeeproperties.js`, `urlparameters.js`, `requestparameters.js`, and `common.js` (in that order). (Note that all these files could be automatically merged into a single JS file for building the WAR file, using a Maven plugin)
 
+#### Common events and vars
+
+`common.js` is the file responsible for loading the features needed on all pages (e.g., mouseover on header menu), and loading some prototype extensions.
+
+It also loads two global vars: 
+
+* `GLOBAL_PROPS`, which is a `bgeeProperties` object, allowing to retrieve Bgee specific properties (see Bgee properties section). This `GLOBAL_PROPS` object is notably used by `requestParameters` objects to generate URLs (see request parameters section), and allows to easily make changes impacting the whole application (e.g., cross-domain AJAX queries to a test server). 
+* `CURRENT_REQUEST`, which is a `requestParameters` object, allowing to retrieve all valid parameters present in the URL at page loading (see request parameters section). This allows to retrieve the original parameters, even if the URL is modified after page loading. 
+
 #### JS request parameters
 
 ##### Basic details
 
 A class is used to read/write parameters in URL, the class `requestParameters`, defined in the file `requestparameters.js`.
 
-This class is used to generate URLs (for instance, to perform an AJAX query, or to add a link into a page), or to read parameters from URLs.  Notable methods include `getRequestURL` and `getRequestHash`. This class mirrors the Java `RequestParameters` class, and they are kept in sync for the most part.
+This class is used to generate URLs (for instance, to perform an AJAX query, or to add a link into a page), or to read parameters from URLs.  Notable methods include `getRequestURL` and `getRequestHash`. This class mirrors the Java `RequestParameters` class, and they are kept in sync for the most part (this also explains presence of non-standard javascript in this file :p).
 
 Example: 
 
@@ -202,34 +211,33 @@ rp.getAction();
 ```
 ##### More details
 
-#### `common.js`
+The principles are exactly the same as for the Java layout. This part is mostly duplicated from the Java section. 
 
-This file is responsible for loading the features needed on all pages (e.g., mouseover on header menu), and loading some prototype extensions.
+The class `urlParameters` (defined in the `urlparameters.js` file) stores the allowed parameters, and the order in which they should be stored in URLs. These parameters are represented as objects of the class `Parameter` (defined in the same file), allowing to define their type, accepted format, max length, etc. These parameters are then used by `requestParameters` objects to read/write parameters in URLs. 
 
-It also loads two global vars: 
+The notable allowed parameters defined in `urlParameters` are returned by the methods: 
 
-* `GLOBAL_PROPS`, which is a `bgeeProperties` object, allowing to retrieve Bgee specific properties (see below). This `GLOBAL_PROPS` object is notably used by `requestParameters` objects to generate URLs (see below), and allows to easily make changes impacting the whole application (e.g., cross-domain AJAX queries to a test server). 
-* `CURRENT_REQUEST`, which is a `requestParameters` object, allowing to retrieve all valid parameters present in the URL at page loading (see below). This allows to retrieve the original parameters, even if the URL is modified after page loading. 
+* `getParamPage`: return the `Parameter` object representing the 'page' parameter, allowing to specify which `Page Controller` should handle the query (see Controller section).
+* `getParamAction`: return the `Parameter` object representing the 'action' parameter, allowing to specify which action should be performed by the `Page Controller` handling the query.
+* `getParamDisplayType`:  return the `Parameter` object representing the 'display type' parameter, allowing to specify which `View` should generate the response to client (e.g., an HTML view, a JSON view).
 
-#### `requestparameters.js`
+For these parameters (and for others), there exist helper methods to get/set their values in `requestParameters` objects: 
 
-This file defines the class `requestParameters`, allowing to generate URLs, or to read parameters from URLs. This class mirrors the Java `RequestParamenters` class, and they are kept in sync for the most part. 
+* `getPage`/`setPage`
+* `getAction`/`setAction`
+* `setDisplayType`
 
-Notable methods: 
+There are other such helper methods available. In any case, `requestParameters` can read/write values for any `Parameter`, even in the absence of helper methods, see the methods `getValues`, `gertFirstValue`, `addValue`, `resetValues`.
 
-##### `getRequestURL`
+#### Bgee properties
 
-##### `getRequestHash`
-
-#### `bgeeproperties.js`
-
-This file defines the class `bgeeProperties`, allowing to retrieve properties specific to the Bgee webapp. This notably defines the `host` and `path` parameters to generate URLs and perform AJAX queries. By default, they are the `host` and `path` of the webapp that generated the page, but they could be easily changed to perform queries to a different server.
-
-#### `urlparameters.js`
-
-This file define a var `urlParameters`, defining the allowed parameters, the order in which they should be stored in URLs, their type, accepted format, max length, etc. These parameters are then used by `requestParameters` objects to read/write parameters in URL. 
+A class is used to store the properties specific to the Bgee webapp, the class `bgeeProperties`, stored in the file `bgeeproperties.js`. This notably defines the `host` and `path` parameters to generate URLs and perform AJAX queries. By default, they are the `host` and `path` of the webapp that generated the page (`location.host` and `location.pathname`), but they could be easily changed to perform queries to a different server (see the `getRequestURL` method of the class `requestParameters`).
 
 ### CSS layout
 
-- in eclipse, js and css files will be displayed under "Deployed Resources", in the "webapp" directory.
+The CSS files are stored in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/css/`. In Eclipse, these files appear under `Deployed Resources` > `webapp`.
+
+Some files are always included in all pages, others are specific to a given type of pages (e.g., download files pages, documentation pages, topAnat pages). These css files to be included are defined in the HTML view layer of the Java application, by the `includeCss` method of each class implementing a HTML view.
+
+The file always included is: `bgee.css`.
 
