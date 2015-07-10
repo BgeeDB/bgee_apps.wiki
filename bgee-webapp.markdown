@@ -159,7 +159,48 @@ The javascript files are stored in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/j
 
 Some files are always included in all pages, others are specific to a given type of pages (e.g., download files pages, documentation pages, topAnat pages). These javascript files to be included are defined in the HTML view layer of the Java application, by the `includeJs` method of each class implementing a HTML view.
 
-Files always included: 
+The files always included are: `bgeeproperties.js`, `urlparameters.js`, `requestparameters.js`, and `common.js` (in that order). (Note that all these files could be automatically merged into a single JS file for building the WAR file, using a Maven plugin)
+
+#### JS request parameters
+
+##### Basic details
+
+A class is used to read/write parameters in URL, the class `requestParameters`, defined in the file `requestparameters.js`.
+
+This class is used to generate URLs (for instance, to perform an AJAX query, or to add a link into a page), or to read parameters from URLs.  Notable methods include `getRequestURL` and `getRequestHash`. This class mirrors the Java `RequestParameters` class, and they are kept in sync for the most part.
+
+Example: 
+
+```javascript
+//get an URL to perform an AJAX query
+var urlGenerator = new requestParameters();
+urlGenerator.setPage(urlGenerator.PAGE_TOP_ANAT());
+//set other parameters
+...
+//set display type
+urlGenerator.setDisplayType(urlGenerator.DISPLAY_TYPE_JSON());
+//call getRequestURL with true, this adds a parameter allowing the server 
+//to detect an AJAX query
+var url = urlGenerator.getRequestURL(true);
+
+//generate the hash part of the URL to update window.location.hash
+var urlGenerator = new requestParameters();
+urlGenerator.setPage(urlGenerator.PAGE_TOP_ANAT());
+//Parameters can be stored in the search part or in the hash part of URLs.
+//When calling getRequestHash, all parameters provided to the requestParameters 
+//will be put in the hash. 
+window.location.hash = urlGenerator.getRequestHash();
+//Note: to be able to put some parameters in the search part, some parameters 
+//in the hash part, see the getRequestURL method.
+
+//Retrieve parameters from the search part and hash part of an URL .
+//Parameters can be read/write in both parts
+var rp = new requestParameters(window.location.search + window.location.hash);
+//read parameters
+rp.getPage();
+rp.getAction();
+```
+##### More details
 
 #### `common.js`
 
