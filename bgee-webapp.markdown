@@ -69,7 +69,23 @@ The action to be performed by the `Page Controller` is specified through the 'ac
 
 #### View
 
-The view is responsible for generating the response from server. The Bgee webapp can generate responses of several types: html, xml, json, csv/tsv. Each of these types correspond to a specific package, with a specific factory, and specific view implementations.
+The `view` layer is responsible for generating responses from the server. The Bgee webapp can generate responses of several types: html, xml, json, csv/tsv. Each of these types correspond to a specific package, with a specific factory, and specific view implementations: `org.bgee.view.html`, `org.bgee.view.xml`, `org.bgee.view.json`, `org.bgee.view.dsv`.
+
+The `view` layer uses an abstract factory pattern to provide requested views. To obtain a view, it is necessary: 
+
+* to use the class `org.bgee.view.ViewFactoryProvider` to obtain a `ViewFactory`, through a call to a method `getFactory`. Each view package implements its own `ViewFactory` (e.g., `org.bgee.view.html.HtmlFactory`, `org.bgee.view.json.JsonFactory`). Which specific `ViewFactory` is returned is determined by the `RequestParameters` object provided as argument of the `getFactory` method, or can be explicitly specified. The caller is not aware - and doesn't care - about which specific `ViewFactory` implementation is returned.
+* to use the returned `ViewFactory` to obtain views (e.g., `org.bgee.view.DownloadDisplay` by calling `getDownloadDisplay`, `org.bgee.view.TopAnatDisplay` by calling `getTopAnatDisplay`). Each view package provides its own implementation of these views (e.g., `org.bgee.view.html.HtmlTopAnatDisplay`, `org.bgee.view.json.JsonTopAnatDisplay`). As the caller is not aware - and doesn't care - about which specific `ViewFactory` he is using, he also doesn't know which specific implementation of a view he is using.
+
+Example: 
+
+```java
+//assuming that bgeeProps (of type BgeeProperties), response (of type HttpServletResponse), 
+//and requestParameters (of type RequestParameters) are already set. 
+ViewFactoryProvider provider = new ViewFactoryProvider(bgeeProps);
+ViewFactory factory = provider.getFactory(response, requestParameters);
+DownloadDisplay view = factory.getDownloadDisplay();
+view.displayDownloadHomePage();
+```
 
 ### Javascript layout
 
