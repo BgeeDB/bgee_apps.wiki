@@ -8,7 +8,7 @@ This page documents the use of the module `bgee-webapp`.
 
 * You might want to edit the Bgee properties in `BGEE_APPS_HOME/bgee-webapp/src/main/resources/bgee-webapp.properties`. This would usually be done only by the Bgee team, or only if you want to deploy your own Bgee server.
 
-* You might want to edit the Maven configuration file `BGEE_APPS_HOME/bgee-webapp/pom.xml`, notably to edit the properties `css.version` and `js.version`. This allows to automatically append a suffix to javascript and/or css files, to force update of files in client cache (this allows to change this suffix at each Bgee release). This is usually done only for official releases.
+* You might want to edit the Maven configuration file `BGEE_APPS_HOME/bgee-webapp/pom.xml`, notably to edit the properties `css.version` and `js.version`. This allows to automatically append a suffix to javascript and/or css files, to force the update of the files in client cache (this allows to change this suffix at each Bgee release). This is usually done only for official releases.
 
 ### Maven WAR file build
 
@@ -36,29 +36,40 @@ mvn clean install -DskipITs -Dmaven.javadoc.skip=true --projects bgee-dao-api,bg
 
 The Bgee applications follow a MVC pattern. The module `bgee-webapp` contains the `controller` and `view` layers, while the `model` layer is developed as a distinct API in the module `bgee-core`.
 
+
+#### Request parameters
+
+A class is used to communicate between the `controller` and the `view` layers of `bgee-webapp`: `org.bgee.controller.RequestParameters`. This class is responsible for: i) extracting parameters from URLs, or, more precisely, from `HttpServletRequest` objects (feature used in the `controller` layer); ii) generating URLs based on provided parameters (feature mostly used in the `view` layer, see the `getRequestURL` methods). 
+
+The class `org.bgee.controller.URLParameters` stores the allowed parameters, and the order in which they should be stored in URLs. These parameters are represented as objects of the class `org.bgee.controller.URLParameters.Parameter`, allowing to define their type, accepted format, max length, etc. These parameters are then used by `RequestParameters` objects to read/write parameters in URLs. 
+
+The notable allowed parameters defined in `URLParameters` are returned by the methods: 
+
+* `getParamPage`: return the `Parameter` object representing the 'page' parameter, allowing to specify which `Page Controller` should handle the query (see Controller section below).
+* `getParamAction`: return the `Parameter` object representing the 'action' parameter, allowing to specify which action should be performed by the `Page Controller` handling the query.
+* `getParamDisplayType`:  return the `Parameter` object representing the 'display type' parameter, allowing to specify which `View` should generate the response to client (e.g., an HTML view, a JSON view).
+
+For these parameters (and for others), there exist helper methods to get/set their values in `RequestParameters` objects: 
+
+* `getPage`/`setPage`
+* methods allowing to determine the category of the 'page' parameter (useful for selecting a `Page Controller`): `isTheHomePage`, `isADownloadPageCategory`, `isATopAnatPageCategory`, ...
+* `getAction`/`setAction`
+* `setDisplayType`
+* methods allowing to determine the requested view (there is no `getDisplayType` method): `isXmlDisplayType`, `isJsonDisplayType`, `isCsvDisplayType`, `isTsvDisplayType`. If all these methods return `false`, then the requested view is HTML (default view).
+
+There are other such helper methods available. In any case, `RequestParameters` can read/write values for any `Parameter`, even in the absence of helper methods, see the methods `getValues`, `gertFirstValue`, `addValue`, `resetValues`.
+
 #### Controller
 
-Frontcontroller.
-A Page Controller is chosen depending on a 'page' parameter. The 'action' parameter then allows to specify the action to be performed by this controller. The 'display_type' parameter then allows to specify the view to render the data. 
+The main class of the `controller` layer is `org.bgee.controller.FrontController`. All requests to the server are channeled through this class. The responsibility of this class is notably to determine which `Page Controller` should handle the request, and to delegate the processing of this request to it. 
+
+There exist one `Page Controller` per page category (e.g., download page category, topAnat page category). All `Page Controller`s extend the class `org.bgee.controller.CommandParent`. A `Page Controller` is selected from the request through the 'page' parameter (see request parameters section).
+
+The action to be performed by the `Page Controller` is specified through the 'action' parameter. The view to be used to render the data is specified through the 'display type' parameter (see request parameters section).
 
 #### View
 
 The view is responsible for generating the response from server. The Bgee webapp can generate responses of several types: html, xml, json, csv/tsv. Each of these types correspond to a specific package, with a specific factory, and specific view implementations.
-
-#### Request parameters
-
-The class used to communicate between the `controller` and `view` layers is `org.bgee.controller.RequestParameters`. This class is responsible for extracting parameters from URLs (used in the `controller` layer), or for generating URLs based on provided parameters (mostly used in the `view` layer). 
-
-The class `org.bgee.controller.URLParameters` defines the allowed parameters, the order in which they should be stored in URLs, their type, accepted format, max length, etc. These parameters are then used by `RequestParameters` objects to read/write parameters in URLs. 
-
-Without demonstrating all the features of these classes, there notably exist helper getter/setter methods in the `RequestParameters` class, used to access the most common parameters. Notably: 
-
-* `getPage`/`setPage`: get/set the 'page' parameter, allowing to specify which `Page Controller` should handle the query.
-* `isTheHomePage`, `isADownloadPageCategory`, `isATopAnatPageCategory`, ...
-* `getAction`/`setAction`: get/set the 'action' parameter, allowing to specify the action to be performed by the `Page Controller` handling the query.
-* `isAnAjaxRequest`: allows to determine whether the request received by the server comes from an AJAX query.
-* `setDisplayType`: set the 'display type' parameter, allowing to specify which view should generate the response from server. 
-* `isXmlDisplayType`, `isJsonDisplayType`, `isCsvDisplayType`, `isTsvDisplayType` allows to test which 'display type' was requested, defining which view should generate the response from server. 
 
 ### Javascript layout
 
