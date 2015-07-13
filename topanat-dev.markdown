@@ -27,7 +27,7 @@ On the css side:
 
 ### Access topAnat page on server
 
-* Some parameters of the Bgee webapp have been modified on the `topAnat` branch to deploy the webapp to the path `topanat-dev` (see commit 5a7ff3bd7b24d093515a6e53a17c4a2388f198f0). It means that the test webapp will be accessed through URLs looking like `http://host/topanat-dev/` (e.g., `http://localhost:8080/topanat-dev/`, `http://albgee.unil.ch/topanat-dev/`, see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost) and [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)).
+* Some parameters of the Bgee webapp have been modified on the `topAnat` branch to deploy the webapp to the path `topanat-dev` (see commit 5a7ff3bd7b24d093515a6e53a17c4a2388f198f0). It means that the test webapp will be accessed through URLs looking like `http://host/topanat-dev/` (e.g., `http://localhost:8080/topanat-dev/`, `http://altbgee.unil.ch/topanat-dev/`, see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost) and [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)).
 
 * The search part of URLs to access the topAnat pages must include `page=top_anat`, e.g. `http://host/topanat-dev/?page=top_anat`. 
 
