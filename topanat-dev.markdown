@@ -1,5 +1,15 @@
-WORK IN PROGRESS
-Before reading this page, you should read [Bgee apps installation](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/Bgee-apps-installation) and [Bgee-webapp documentation](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp).
+This page describes how to work on the development of topAnat. Before reading this page, you should read [Bgee apps installation](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/Bgee-apps-installation) and [Bgee-webapp documentation](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp). Table of content: 
+
+* [topAnat development](#topanat-development)
+  * [Layout](#layout)
+  * [Access topAnat page on server](#access-topanat-page-on-server)
+  * [Development strategy: description](#development-strategy)
+  * [Development strategy: static file examples](#static-file-examples)
+* [Deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)
+* [Test server](#test-server)
+  * [Access the test webapp on test server](#access-the-test-webapp-on-test-server)
+  * [Deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)
+* [Modifications after merge to master branch](#modifications-after-merge-to-master-branch)
 
 ## topAnat development
 
@@ -17,7 +27,7 @@ On the css side:
 
 ### Access topAnat page on server
 
-* Some parameters of the Bgee webapp have been modified on the `topAnat` branch to deploy the webapp to the path `topanat-dev` (see commit 5a7ff3bd7b24d093515a6e53a17c4a2388f198f0). It means that the test webapp will be accessed through URLs looking like `http://host/topanat-dev/` (e.g., `http://localhost:8080/topanat-dev/`, `http://albgee.unil.ch/topanat-dev/`, see [deploy the test webapp on localhost](#Deploy-the-test-webapp-on-localhost) and [deploy the test webapp on test server](#Deploy-the-test-webapp-on-test-server)).
+* Some parameters of the Bgee webapp have been modified on the `topAnat` branch to deploy the webapp to the path `topanat-dev` (see commit 5a7ff3bd7b24d093515a6e53a17c4a2388f198f0). It means that the test webapp will be accessed through URLs looking like `http://host/topanat-dev/` (e.g., `http://localhost:8080/topanat-dev/`, `http://albgee.unil.ch/topanat-dev/`, see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost) and [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)).
 
 * The search part of URLs to access the topAnat pages must include `page=top_anat`, e.g. `http://host/topanat-dev/?page=top_anat`. 
 
@@ -55,7 +65,7 @@ Added in `basic_test.html` as compared to regular Bgee files:
 
 (**before** the import of `topanat.js` but **after** the import of `common.js`)
 
-* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/localhost_ajax.html` adds a test of an AJAX query made to a Bgee webapp deployed on your `localhost` (see [deploy the test webapp on localhost](#Deploy-the-test-webapp-on-localhost)). The only modification as compared to `basic_test.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
+* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/localhost_ajax.html` adds a test of an AJAX query made to a Bgee webapp deployed on your `localhost` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). The only modification as compared to `basic_test.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
 
 Added in `localhost_ajax.html` as compared to `basic_test.html`: 
 
@@ -65,12 +75,12 @@ Added in `localhost_ajax.html` as compared to `basic_test.html`:
 </script>
 ```
 
-**Note**: many browsers disable the ability to perform AJAX queries through file system. If the AJAX queries fail for this reason, either you should launch your browser with different settings, or you should access the static pages through a deployed webapp (e.g., `http://localhost:8080/topanat-dev/frontend-dev/examples/localhost_ajax.html`, see [deploy the test webapp on localhost](#Deploy-the-test-webapp-on-localhost))
+**Note**: many browsers disable the ability to perform AJAX queries through file system. If the AJAX queries fail for this reason, either you should launch your browser with different settings, or you should access the static pages through a deployed webapp (e.g., `http://localhost:8080/topanat-dev/frontend-dev/examples/localhost_ajax.html`, see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost))
 
 **Note**: the `topanat-dev` webapp has been modified to allow cross-domain queries from any origin. 
 
 
-* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/test_server_ajax.html` adds a test of an AJAX query made to the Bgee topanat-dev webapp on test server (i.e., `http://altbgee.unil.ch/topanat-dev/?page=top_anat` see [deploy the test webapp on test server](#Deploy-the-test-webapp-on-test-server)). The only modification as compared to `localhost_ajax.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
+* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/test_server_ajax.html` adds a test of an AJAX query made to the Bgee topanat-dev webapp on test server (i.e., `http://altbgee.unil.ch/topanat-dev/?page=top_anat` see [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)). The only modification as compared to `localhost_ajax.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
 
 Added in `test_server_ajax.html` as compared to `localhost_ajax.html`: 
 
@@ -80,7 +90,7 @@ Added in `test_server_ajax.html` as compared to `localhost_ajax.html`:
 </script>
 ```
 
-**Note**: many browsers disable the ability to perform AJAX queries through file system. If the AJAX queries fail for this reason, either you should launch your browser with different settings, or you should access the static pages through a deployed webapp (e.g., `http://localhost:8080/topanat-dev/frontend-dev/examples/localhost_ajax.html`, see [deploy the test webapp on localhost](#Deploy-the-test-webapp-on-localhost))
+**Note**: many browsers disable the ability to perform AJAX queries through file system. If the AJAX queries fail for this reason, either you should launch your browser with different settings, or you should access the static pages through a deployed webapp (e.g., `http://localhost:8080/topanat-dev/frontend-dev/examples/localhost_ajax.html`, see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost))
 
 **Note**: the `topanat-dev` webapp has been modified to allow cross-domain queries from any origin. 
 
