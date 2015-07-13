@@ -9,7 +9,7 @@ This page describes how to work on the development of topAnat. Before reading th
 * [Test server](#test-server)
   * [Access the test webapp on test server](#access-the-test-webapp-on-test-server)
   * [Deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)
-* [Modifications after merge to master branch](#modifications-after-merge-to-master-branch)
+* [Modifications on topAnat development completion](#modifications-on-topanat-development-completion)
 
 ## topAnat development
 
@@ -119,7 +119,7 @@ You can deploy the WAR file of the webapp on the test server through its Tomcat 
 * Go to the 'upload WAR file' section (`Fichier WAR à déployer` in French). Select your WAR file, and upload it. **Warning: your WAR file must be named exactly `topanat-dev.war`**.
 * Check for the presence of any error message at the top of the page (it's written small). Otherwise, that's it.
 
-## Modifications after merge to `master` branch
+## Modifications on topAnat development completion
 
 On the `topAnat` branch, the project has been modified so that: i) the resources built in `BGEE_APPS_HOME/bgee-webapp/target/` (and notably, the WAR file to be deployed on the test server) are named with the prefix `topanat-dev` (instead of `bgee-webapp-${project.version}`); ii) Eclipse deploys the webapp to the context-root `/topanat-dev` (instead of an empty context-root); iii) a new directory allows to access static HTML files (`BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/`).
 
