@@ -139,7 +139,7 @@ You can deploy the WAR file of the webapp on the test server through its Tomcat 
 
 On the `topAnat` branch, the project has been modified so that: i) the resources built in `BGEE_APPS_HOME/bgee-webapp/target/` (and notably, the WAR file to be deployed on the test server) are named with the prefix `topanat-dev` (instead of `bgee-webapp-${project.version}`); ii) Eclipse deploys the webapp to the context-root `/topanat-dev` (instead of an empty context-root); iii) a new directory allows to access static HTML files (`BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/`).
 
-**Important**: after merging the `topAnat` branch, don't forget to restore the original settings. To see all modifications made: https://gitlab.isb-sib.ch/Bgee/bgee_apps/compare/68b9ec8d...d4092bda
+**Important**: after merging the `topAnat` branch, don't forget to restore the original settings. To see all modifications made: https://gitlab.isb-sib.ch/Bgee/bgee_apps/compare/68b9ec8d...d4092bda and 2d829f3da504740
 
 * in `BGEE_APPS_HOME/bgee-webapp/.settings/org.eclipse.wst.common.component`, modify 
 
@@ -185,6 +185,15 @@ into
     <groupId>com.thetransactioncompany</groupId>
     <artifactId>cors-filter</artifactId>
 </dependency>
+```
+
+  * Re-enable CSS and JS file versioning by removing comments in properties `css.version` and `js.version`, see modification: 
+
+```xml
+<!-- Note: disabling CSS and JS versioning for topAnat development 
+     (will make deployment of test static HTML files easier) -->
+<css.version><!-- ${project.version}c--></css.version>
+<js.version><!-- ${project.version}c--></js.version>
 ```
 
 * in `BGEE_APPS_HOME/bgee-webapp/src/main/resources/bgee-webapp.properties` remove the `bgeeRootDirectory` setting: 
