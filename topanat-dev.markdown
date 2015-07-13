@@ -90,7 +90,7 @@ Follow the instructions to [deploy webapp on server](https://gitlab.isb-sib.ch/B
 
 * If you choose to use a real Tomcat server, the path to access the webapp will be the same as the name of the WAR file deployed in `TOMCAT_HOME/webapps/`. So, to access the webapp at the URL `http://localhost:8080/topanat-dev/`, the WAR file must be named `topanat-dev.war` (the Bgee webapp has been configured on the `topAnat` branch to generate a WAR file with such a name in `BGEE_APPS_HOME/bgee-webapp/target/`).
 
-* If you choose to deploy the webapp through Eclipse, you should have nothing more to do, and the webapp should be accessible at the URL `http://localhost:8080/topanat-dev/` (configuration made in `bgee-webapp/.settings/org.eclipse.wst.common.component`). **Unless** you had already imported the webapp in Eclipse before this configuration was made. In which case you need to delete the project from Eclipse and to re-import it (see [Eclipse: import project](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/Bgee-apps-installation#eclipse-import)).
+* If you choose to deploy the webapp through Eclipse, you should have nothing more to do, and the webapp should be accessible at the URL `http://localhost:8080/topanat-dev/` (configuration made in `BGEE_APPS_HOME/bgee-webapp/.settings/org.eclipse.wst.common.component`). **Unless** you had already imported the webapp in Eclipse before this configuration was made. In which case you need to delete the project from Eclipse and to re-import it (see [Eclipse: import project](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/Bgee-apps-installation#eclipse-import)).
 
 Unless you made other modifications, the topAnat page should be accessible at `http://localhost:8080/topanat-dev/?page=top_anat`.
 
@@ -109,7 +109,7 @@ You can deploy the WAR file of the webapp on the test server through its Tomcat 
 * Go to the 'upload WAR file' section (`Fichier WAR à déployer` in French). Select your WAR file, and upload it. **Warning: your WAR file must be named exactly `topanat-dev.war`**.
 * Check for the presence of any error message at the top of the page (it's written small). Otherwise, that's it.
 
-
+## Modifications after merge to `master` branch
 
 Note: on the `topAnat` branch, the project has been modified so that: i) the resources built in `BGEE_APPS_HOME/bgee-webapp/target/` (and notably, the WAR file to be deployed on the test server) are named with the prefix `topanat-dev` (instead of `bgee-webapp-${project.version}`); ii) the root directory of the website is `topanat-dev/` (instead of `/`); and iii) Eclipse deploy the webapp to the context-root `/topanat-dev` (instead of an empty context-root).
 
