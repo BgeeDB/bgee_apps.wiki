@@ -35,7 +35,7 @@ mvn clean install -DskipITs -Dmaven.javadoc.skip=true --projects bgee-dao-api,bg
 
 (If the other modules were not modified, you can only build the `bgee-webapp` module if you want)
 
-* You can then deploy the WAR file through a tomcat manager, or directly in a tomcat `webapp` directory.
+* You can then deploy the WAR file through a tomcat manager, or directly in a tomcat `webapp` directory: `TOMCAT_HOME/webapps`. If your sever is configured to autodeploy WAR files (default), there is nothing more to do, otherwise, you can unpack the WAR files using the command `jar -xvf yourWARfileName.war`, and relaunch the server.
 
 ### Eclipse embedded deployment 
 
