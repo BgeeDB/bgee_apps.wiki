@@ -43,7 +43,7 @@ Recommended IDE is Eclipse:
 
 ### MySQL
 
-If you want to be able to run integration tests (not mandatory), you need to install a MySQL database somewhere, version >= 5.6. 
+If you want to be able to run integration tests (not mandatory), you need to install a MySQL database somewhere, version >= 5.6 (hmm, version >= 5.0 should be fine). 
 
 ## Configuration/Installation
 
