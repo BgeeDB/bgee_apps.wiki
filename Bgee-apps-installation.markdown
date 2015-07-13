@@ -93,7 +93,7 @@ When building the project, Maven will put all the built files in the `target/` d
 mvn clean install -DskipITs -Dmaven.javadoc.skip=true
 ```
 
-(Integration tests require by default a local MySQL database running, and to follow the advanced configuration steps; however, unit tests will still be run using this command.
+(Integration tests require by default a local MySQL database running, and to follow the [advanced configuration steps](#advanced-configuration); however, unit tests will still be run using this command.
 Javadoc generation currently requires to have the JDK 8 intalled, with `JAVA_HOME` var pointing to it; I won't go into details here, but we will completely move to Java 8 soon anyway, this will avoid this problem)
 
 * To build the entire project, running all tests, skipping javadoc:  
