@@ -47,6 +47,8 @@ Note that these static files used the actual `topanat.js` and `topanat.css` file
 
 * `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/basic_test.html` implements a basic AngularJS test, using `topanat.js`. The only modification is that this static HTML page also imports the JS file `static_page_params.js`, allowing to change the parameters used by the Bgee javascript functions (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
 
+Example to load static HTML pages: this page could be loaded from file system, or from your localhost at `http://localhost:8080/topanat-dev/frontend-dev/examples/basic_test.html` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)), or from the test server at `http://altbgee.unil.ch/topanat-dev/frontend-dev/examples/basic_test.html` (see [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)).
+
 In `static_page_params.js`: 
 
 ```javascript
@@ -67,11 +69,17 @@ Added in `basic_test.html` as compared to regular Bgee files:
 
 * `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/localhost_ajax.html` adds a test of an AJAX query made to a Bgee webapp deployed on your `localhost` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). The only modification as compared to `basic_test.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
 
+Example to load static HTML pages: this page could be loaded from file system, or from your localhost at `http://localhost:8080/topanat-dev/frontend-dev/examples/localhost_ajax.html` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). This page does not work on the test server, because of the host configuration to use `localhost:8080` (see below).
+
 Added in `localhost_ajax.html` as compared to `basic_test.html`: 
 
 ```html
 <script>
-    GLOBAL_PROPS.setBgeeHost('localhost:8080');
+//this setting would not be needed if the page was accessed 
+//through a server on your localhost, but is is needed if you access it 
+//from file system. Because of this setting, this page will not work 
+//if accessed from a server that is not on your localhost (e.g., test server).
+GLOBAL_PROPS.setBgeeHost('localhost:8080');
 </script>
 ```
 
@@ -82,11 +90,18 @@ Added in `localhost_ajax.html` as compared to `basic_test.html`:
 
 * `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/test_server_ajax.html` adds a test of an AJAX query made to the Bgee topanat-dev webapp on test server (i.e., `http://altbgee.unil.ch/topanat-dev/?page=top_anat` see [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)). The only modification as compared to `localhost_ajax.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
 
+Example to load static HTML pages: this page could be loaded from file system, or from your localhost at `http://localhost:8080/topanat-dev/frontend-dev/examples/test_server_ajax.html` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)), or from the test server at `http://altbgee.unil.ch/topanat-dev/frontend-dev/examples/test_server_ajax.html` (see [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)).
+
 Added in `test_server_ajax.html` as compared to `localhost_ajax.html`: 
 
 ```html
 <script>
-    GLOBAL_PROPS.setBgeeHost('altbgee.unil.ch');
+//this setting would not be needed if the page was accessed directly through 
+//http://altbgee.unil.ch/topanat-dev/frontend-dev/examples/test_server_ajax.html, 
+//but is is needed if you access it from file system, or from any other server, 
+//such as your localhost. This can work only because cross-domain AJAX queries 
+//from any origin has been enabled.
+GLOBAL_PROPS.setBgeeHost('altbgee.unil.ch');
 </script>
 ```
 
