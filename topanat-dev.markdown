@@ -111,9 +111,9 @@ You can deploy the WAR file of the webapp on the test server through its Tomcat 
 
 ## Modifications after merge to `master` branch
 
-Note: on the `topAnat` branch, the project has been modified so that: i) the resources built in `BGEE_APPS_HOME/bgee-webapp/target/` (and notably, the WAR file to be deployed on the test server) are named with the prefix `topanat-dev` (instead of `bgee-webapp-${project.version}`); ii) the root directory of the website is `topanat-dev/` (instead of `/`); and iii) Eclipse deploy the webapp to the context-root `/topanat-dev` (instead of an empty context-root).
+On the `topAnat` branch, the project has been modified so that: i) the resources built in `BGEE_APPS_HOME/bgee-webapp/target/` (and notably, the WAR file to be deployed on the test server) are named with the prefix `topanat-dev` (instead of `bgee-webapp-${project.version}`); ii) Eclipse deploys the webapp to the context-root `/topanat-dev` (instead of an empty context-root); iii) a new directory allows to access static HTML files (`BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/`).
 
-**Important**: after merging the `topAnat` branch, don't forget to restore the following values: 
+**Important**: after merging the `topAnat` branch, don't forget to restore the original settings. To see all modifications made: https://gitlab.isb-sib.ch/Bgee/bgee_apps/compare/68b9ec8d...d4092bda
 
 * in `BGEE_APPS_HOME/bgee-webapp/.settings/org.eclipse.wst.common.component`, modify 
 
@@ -127,7 +127,20 @@ into
 <property name="context-root" value=""/>
 ```
 
-* in `BGEE_APPS_HOME/bgee-webapp/pom.xml`, modify 
+* in `BGEE_APPS_HOME/pom.xml`, remove the dependency to the artefact `cors-filter` (used to allow AJAX cross-domain queries from any origin): 
+
+```xml
+<dependency>
+    <groupId>com.thetransactioncompany</groupId>
+    <artifactId>cors-filter</artifactId>
+    <version>2.4</version>
+    <scope>compile</scope>
+</dependency>
+```
+
+* in `BGEE_APPS_HOME/bgee-webapp/pom.xml`: 
+
+  * modify 
 
 ```xml
 <finalName>topanat-dev</finalName>
@@ -139,8 +152,43 @@ into
 <finalName>bgee-webapp-${project.version}</finalName>
 ```
 
-* in `BGEE_APPS_HOME/bgee-webapp/src/main/resources/bgee-webapp.properties` remove the line 
+  * Remove the dependency to the artefact `cors-filter` (used to allow AJAX cross-domain queries from any origin)
+
+```xml
+<dependency>
+    <groupId>com.thetransactioncompany</groupId>
+    <artifactId>cors-filter</artifactId>
+</dependency>
+```
+
+* in `BGEE_APPS_HOME/bgee-webapp/src/main/resources/bgee-webapp.properties` remove the `bgeeRootDirectory` setting: 
 
 ```
 org.bgee.webapp.bgeeRootDirectory=/topanat-dev/
 ```
+
+* in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/WEB-INF/web.xml`: 
+
+  *  remove the servlet mapping for URLs `/frontend-dev/*`
+
+```xml
+<servlet-mapping>
+    <servlet-name>default</servlet-name>
+    <url-pattern>/frontend-dev/*</url-pattern>
+</servlet-mapping>
+```
+
+  * remove the CORS filter (used to allow AJAX cross-domain queries from any origin): 
+
+```xml
+<filter>
+    <filter-name>CORS</filter-name>
+    <filter-class>com.thetransactioncompany.cors.CORSFilter</filter-class>
+</filter>
+<filter-mapping>
+    <filter-name>CORS</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+```
+
+* Delete the directory `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/`: 
