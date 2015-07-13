@@ -71,7 +71,7 @@ Added in `basic_test.html` as compared to regular Bgee files:
 
 * `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/localhost_ajax.html` adds a test of an AJAX query made to a Bgee webapp deployed on your `localhost` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). The only modification as compared to `basic_test.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
 
-Example to load static HTML pages: this page could be loaded from file system, or from your localhost at `http://localhost:8080/topanat-dev/frontend-dev/examples/localhost_ajax.html` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). This page does not work on the test server, because of the host configuration to use `localhost:8080` (see below).
+Example to load static HTML pages: this page could be loaded from file system, or from your localhost at `http://localhost:8080/topanat-dev/frontend-dev/examples/localhost_ajax.html` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). The AJAX query does not work on the test server, because of the host configuration to use `localhost:8080` (see below).
 
 Added in `localhost_ajax.html` as compared to `basic_test.html`: 
 
