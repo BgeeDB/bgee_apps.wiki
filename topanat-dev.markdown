@@ -10,7 +10,7 @@ On the Java side (under `BGEE_APPS_HOME/bgee-webapp/src/main/java/`):
 * The views responsible for rendering topAnat data for generating responses from the server are: `org.bgee.view.html.HtmlTopAnatDisplay` and `org.bgee.view.json.JsonTopAnatDisplay` (more could be added, for instance to render some data in TSV). 
 
 On the javascript side: 
-* the javascript code for topAnat is in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/topanat.js`. In Eclipse, the `js` directory appears under `Deployed Resources`. (Maybe at some point of the development, it might be needed to modify other javascript files from the Bgee webapp, see [the Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)) of Bgee)
+* the javascript code for topAnat is in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/topanat.js`. In Eclipse, the `js` directory appears under `Deployed Resources`. (Maybe at some point of the development, it might be needed to modify other javascript files from the Bgee webapp, see [the Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout) of Bgee)
 
 On the css side: 
 * the css code for topAnat is in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/css/topanat.css`. In Eclipse, the `css` directory appears under `Deployed Resources`. (Maybe at some point of the development, it might be needed to modify other CSS files from the Bgee webapp, see [the CSS layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#css-layout)) of Bgee)
@@ -84,9 +84,15 @@ Added in `test_server_ajax.html` as compared to `localhost_ajax.html`:
 
 **Note**: the `topanat-dev` webapp has been modified to allow cross-domain queries from any origin. 
 
-## Developing in local
+## Deploy the test webapp on localhost
 
-### Deploy the test webapp on localhost
+Follow the instructions to [deploy webapp on server](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#deploy-webapp-on-server): the webapp can either be deployed through a real Tomcat server installed on your machine, or through Eclipse. 
+
+* If you choose to use a real Tomcat server, the path to access the webapp will be the same as the name of the WAR file deployed in `TOMCAT_HOME/webapps/`. So, to access the webapp at the URL `http://localhost:8080/topanat-dev/`, the WAR file must be named `topanat-dev.war` (the Bgee webapp has been configured on the `topAnat` branch to generate a WAR file with such a name in `BGEE_APPS_HOME/bgee-webapp/target/`).
+
+* If you choose to deploy the webapp through Eclipse, you should have nothing more to do, and the webapp should be accessible at the URL `http://localhost:8080/topanat-dev/` (configuration made in `bgee-webapp/.settings/org.eclipse.wst.common.component`). **Unless** you had already imported the webapp in Eclipse before this configuration was made. In which case you need to delete the project from Eclipse and to re-import it (see [Eclipse: import project](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/Bgee-apps-installation#eclipse-import)).
+
+Unless you made other modifications, the topAnat page should be accessible at `http://localhost:8080/topanat-dev/?page=top_anat`.
 
 ## Test server
 
