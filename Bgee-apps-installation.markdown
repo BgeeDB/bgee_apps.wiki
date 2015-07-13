@@ -90,7 +90,7 @@ When building the project, Maven will put all the built files in the `target/` d
 * To fully build the entire project, but skipping integration tests and javadoc generation, go to the root directory of the project (denoted as `BGEE_APPS_HOME`), and run the command:
 
 ```
-mvn clean install -DskipITs -Dmaven.javadoc.skip=true
+mvn clean install -DskipITs=true -Dmaven.javadoc.skip=true
 ```
 
 (Integration tests require by default a local MySQL database running, and to follow the advanced configuration steps; however, unit tests will still be run using this command.
