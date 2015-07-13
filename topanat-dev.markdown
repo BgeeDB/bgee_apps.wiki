@@ -43,7 +43,7 @@ Note: these static files were originally stored in BGEE_APPS_HOME/frontend-dev/,
 
 #### Static file examples
 
-Note that these static files used the actual `topanat.js` and `topanat.css` files of the Bgee webapp, so they will be broken as soon as these files will be edited. Maybe we could copy the first version in the `examples` directory then.
+Note that these static files use the actual `topanat.js` and `topanat.css` files of the Bgee webapp, so they will be broken as soon as these files will be edited. Maybe we could copy the first version in the `examples` directory then.
 
 * `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/basic_test.html` implements a basic AngularJS test, using `topanat.js`. The only modification is that this static HTML page also imports the JS file `static_page_params.js`, allowing to change the parameters used by the Bgee javascript functions (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
 
