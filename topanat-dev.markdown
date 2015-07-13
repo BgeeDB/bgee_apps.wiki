@@ -33,11 +33,9 @@ On the css side:
 
 ### Development strategy
 
-The directory `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/` has been created to host static HTML, javascript, and css files, before their content is integrated into the Java webapp. See for instance `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/basic_test.html` for an example of a static HTML page using the actual javascript and css files of the webapp (and see [examples section](#static-file-examples) below).
+The directory `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/` has been created to host static HTML, javascript, and css files, before their content is integrated into the Java webapp. See for instance `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/basic_test.html` for an example of a static HTML page using the actual javascript and css files of the webapp (and see [examples section](#static-file-examples) below). This directory could also store static JSON files used to mock the responses from server to AJAX requests. 
 
 The HTML code should be integrated back into the Java class `org.bgee.view.html.HtmlTopAnatDisplay` when ready. The JSON responses should be integrated into `org.bgee.view.json.JsonTopAnatDisplay`. The javascript code can be more easily directly integrated into `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/topanat.js`, as well as the CSS code into `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/css/topanat.css`.
-
-This directory could also store static JSON files used to mock the responses from server to AJAX requests. 
 
 Note: these static files were originally stored in BGEE_APPS_HOME/frontend-dev/, but they were moved directly into the webapp folder, so they could be shipped directly into the webapp, and accessed through it (useful for deploying and showing these pages on the test server, and also for performing real AJAX queries without browser limitations for AJAX queries through file system, see below).
 
