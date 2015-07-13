@@ -30,7 +30,7 @@ This page documents the use of the module `bgee-webapp`. Table of content:
 * Build the webapp and all the modules it depends on, to generate the Bgee webapp WAR file in `BGEE_APPS_HOME/bgee-webapp/target/`. To create the WAR file, skipping integration tests and javadoc generation: 
 
 ```
-mvn clean install -DskipITs -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
+mvn clean install -DskipITs=true -Dmaven.javadoc.skip=true --projects bgee-dao-api,bgee-dao-sql,bgee-core,bgee-webapp
 ```
 
 (If the other modules were not modified, you can only build the `bgee-webapp` module if you want)
