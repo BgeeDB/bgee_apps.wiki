@@ -110,6 +110,7 @@ Unless you made other modifications, the topAnat page should be accessible at `h
 
 * A test webapp has been deployed at http://altbgee.unil.ch/topanat-dev/. You need to be behind the university firewall to access it.
 * The topAnat test page can be accessed at: http://altbgee.unil.ch/topanat-dev/?page=top_anat
+* Note that this test webapp has been configured to allow AJAX cross-domain queries from any origin.
 
 ### Deploy the test webapp on test server
 
