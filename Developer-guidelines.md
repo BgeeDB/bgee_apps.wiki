@@ -4,6 +4,7 @@ Table of content:
 * [Code writing conventions](#code-writing-conventions)
   * [Notes and reminders in code](#notes-and-reminders-in-code)
   * [Patterns to use in everyday work](#patterns-to-use-in-everyday-work)
+  * [Use `assert` extensively](#use-assert-extensively)
   * [Unit, integration, regression tests](#unit-integration-regression-tests)
   * [Methods lengths and dispatch](#methods-lengths-and-dispatch)
   * [Javadoc](#javadoc)
@@ -51,6 +52,11 @@ See http://c2.com/cgi/wiki?FixmeComment for more details.
 * Expose only immutable objects
 * Use dependency injections
 * Favor composition over inheritance
+
+### Use `assert` extensively
+
+* See why: http://www.pgbovine.net/programming-with-asserts.htm. Or, also: "Java's assert statements are typically used for documenting (by means of assertions) under what circumstances methods can be invoked, and what their callers can expect to be true afterward. The assertions can optionally be checked at run time, resulting in an AssertionError exception if they don't hold." 
+* It is valid to use `assert` for checking pre- and post-conditions of private methods, but I'd rather like to see a formal exception in that case...
 
 ### Unit, integration, regression tests
 * All public methods, and eventually protected methods, should have a corresponding unit test, except basic getters/setters. 
