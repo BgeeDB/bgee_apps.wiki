@@ -24,7 +24,7 @@ We follow the Git branching model as described [here](http://nvie.com/posts/a-su
 
 ### Bgee specific guidelines: 
 
-* Note that we do not consider mandatory to push all feature branches to repository; but branches representing lots of work must be "saved" to the repository. 
+* Note that we do not consider mandatory to push all feature branches to repository; but branches representing lots of work must be "saved" to the repository; such feature branches might then be removed from the repository after merge (`git push <remote> --delete <branchName>`)
 * Do not use a fast-forward merge, even if possible, when merging a feature branch containing several commits (`git merge --no-ff <targetBranch>`). This allows to see all modifications from the feature branch in one additional commit. 
 * The commit message of the no-fastforward merge to the `develop` branch should contain the issue number it addresses (e.g., "see issue#xxx"). Do not close directly the issue from the commit message (our policy is to tag the issue as `resolved`, to be reviewed before closing).  
 
