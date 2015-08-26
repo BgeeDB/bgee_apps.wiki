@@ -79,7 +79,7 @@ Here are presented important outlines: </p>
 * The first sentence of a doc comment is very important. It should be a summary sentence, containing a concise but complete description of the relative comment. The Javadoc tool copies this first sentence to the appropriate member, class/interface or package summary. This makes it important to write crisp and informative initial sentences that can stand on their own. This sentence ends at the first period that is followed by a blank, tab, or line terminator, or at the first tag. See [http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#firstsentence first sentence] for more details.
 
 * It is mandatory to follow style guide: [http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html#styleguide Style guide]. Notably: 
-** Use &lt;code&gt; style for keywords and names. This includes java keywords, package names, class names, method names, field names, interface names, argument names, code examples.
+** Use {@code} style for keywords and names. This includes java keywords, package names, class names, method names, field names, interface names, argument names, code examples.
 ** Use {@link} links economically
 ** Method descriptions begin with a verb phrase
 ** Add description beyond the API name: the ideal comment goes beyond words used e.g., in method names,  and should always reward you with some bit of information that was not immediately obvious from the API name.
