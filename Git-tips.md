@@ -29,13 +29,6 @@ git branch -r
 ```
 See http://stackoverflow.com/a/23961231/1768736
 
-* To "cherry-pick" a specific commit from another branch: 
-
-```
-git checkout <branchName>
-git cherry-pick 62ecb3       #hash of the targeted commit
-```
-
 * To merge branches, it is recommended to forbid fast-forward merges even if possible, to always get a specific commit for the whole merge: 
 
 ```
@@ -59,7 +52,14 @@ git rebase --continue
 
 * If you wanted to split the commit, once you moved to the desired commit using rebase, you can do `git reset HEAD^`, then, pick and commit the files as you wish.
 
-### Including only some commits from a branch (and modifying them if needed)
+### Cherry-picking a specific commit from a branch: 
+
+```
+git checkout <branchName>
+git cherry-pick 62ecb3       #hash of the targeted commit
+```
+
+### Cherry-picking several commits from a branch (and modifying them if needed)
 
 If you'd like to cherry-pick only some specific commits from a branch, but do not want to do it manually one commit at a time, or if you'd like to modify these commits before including them: 
 
