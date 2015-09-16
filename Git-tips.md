@@ -44,9 +44,24 @@ git merge --no-ff <targetBranch>
 
 ## Advanced merge and rebase
 
-### Including only some commits from a branch
+### Amending any commit (not only the last one)
 
-If you'd like to cherry-pick only some specific commits from a branch, but do not want to do it manually one commit at a time: 
+To amend your last commit, you can use `git commit --amend`, but what about modifying a previous commit? (from http://stackoverflow.com/a/1186549/1768736). **Warning**: never amend a commit that has been made public on a remote repository. 
+
+* use `git rebase -i commithash^`. 
+* in the default editor, modify 'pick' to 'edit'
+* make the changes you want, add them, etc, then, amend your commit and continue the rebasing: 
+
+```
+git commit --amend #add --no-edit if you don't want to edit the commit message
+git rebase --continue
+```
+
+* If you wanted to split the commit, once you moved to the desired commit using rebase, you can do `git reset HEAD^`, then, pick and commit the files as you wish.
+
+### Including only some commits from a branch (and modifying them if needed)
+
+If you'd like to cherry-pick only some specific commits from a branch, but do not want to do it manually one commit at a time, or if you'd like to modify these commits before including them: 
 
 * You need to do a rebasing, from the branch where are the commits to cherry-pick (let's call it `branch-with-commits`), onto the branch where you want to add the commits (let's call it `master`): 
 
@@ -64,3 +79,5 @@ git checkout branch-with-commits
 git checkout -b cherry-pick-branch
 git rebase -i master
 ```
+
+* During the rebasing, you can also edit a commit before including it (modify 'pick' to 'edit', see "amending a commit" above)
