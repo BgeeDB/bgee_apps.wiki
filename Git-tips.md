@@ -5,7 +5,7 @@ This page aims at providing useful references about Git.
   * [Amending any commit (not only the last one)](#amending-any-commit-not-only-the-last-one)
   * [Cherry-picking a specific commit from a branch](#cherry-picking-a-specific-commit-from-a-branch)
   * [Cherry-picking several commits from a branch (and modifying them if needed)](#cherry-picking-several-commits-from-a-branch-and-modifying-them-if-needed)
-  * [Preparing a highly-diverged branch before merge](preparing-a-highly-diverged-branch-before-merge)
+  * [Preparing a highly-diverged branch before merge](#preparing-a-highly-diverged-branch-before-merge)
 
 ## Branching
 * Excellent tutorial about use of branching in Git: https://www.atlassian.com/git/tutorials/using-branches
