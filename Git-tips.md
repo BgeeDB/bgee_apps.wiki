@@ -1,5 +1,11 @@
 This page aims at providing useful references about Git. 
 
+* [Branching](#branching)
+* [Advanced merge and rebase](#advanced-merge-and-rebase)
+  * [Amending any commit (not only the last one)](#amending-any-commit-not-only-the-last-one)
+  * [Cherry-picking a specific commit from a branch](#cherry-picking-a-specific-commit-from-a-branch)
+  * [Cherry-picking several commits from a branch (and modifying them if needed)](#cherry-picking-several-commits-from-a-branch-and-modifying-them-if-needed)
+
 ## Branching
 * Excellent tutorial about use of branching in Git: https://www.atlassian.com/git/tutorials/using-branches
 
