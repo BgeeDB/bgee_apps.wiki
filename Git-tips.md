@@ -5,6 +5,7 @@ This page aims at providing useful references about Git.
   * [Amending any commit (not only the last one)](#amending-any-commit-not-only-the-last-one)
   * [Cherry-picking a specific commit from a branch](#cherry-picking-a-specific-commit-from-a-branch)
   * [Cherry-picking several commits from a branch (and modifying them if needed)](#cherry-picking-several-commits-from-a-branch-and-modifying-them-if-needed)
+  * [Preparing a highly-diverged branch before merge](preparing-a-highly-diverged-branch-before-merge)
 
 ## Branching
 * Excellent tutorial about use of branching in Git: https://www.atlassian.com/git/tutorials/using-branches
@@ -47,23 +48,40 @@ git merge --no-ff <targetBranch>
 
 To amend your last commit, you can use `git commit --amend`, but what about modifying a previous commit? (from http://stackoverflow.com/a/1186549/1768736). **Warning**: never amend a commit that has been made public on a remote repository. 
 
-* use `git rebase -i commithash^`. 
+* use `git rebase -i SHA1^`. 
 * in the default editor, modify 'pick' to 'edit'
 * make the changes you want, add them, etc, then, amend your commit and continue the rebasing: 
 
 ```
-git commit --amend #add --no-edit if you don't want to edit the commit message
+git rebase -i SHA1^  #SHA1: hash of the commit to amend
+#in the editor, modify 'pick' to 'edit' for the targeted hash
+git add ...          #modify as you wish, or use 'git reset HEAD^' to split the commit
+git commit --amend   #add --no-edit if you don't want to edit the commit message
 git rebase --continue
 ```
 
+* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://nuclearsquid.com/writings/git-add/
+
 * If you wanted to split the commit, once you moved to the desired commit using rebase, you can do `git reset HEAD^`, then, pick and commit the files as you wish.
 
-### Cherry-picking a specific commit from a branch: 
+### Cherry-picking a specific commit from a branch 
+
+* To merge into a branch one specific commit form another branch, use the `cherry-pick` command: 
 
 ```
 git checkout <branchName>
-git cherry-pick 62ecb3       #hash of the targeted commit
+git cherry-pick SHA1       #hash of the targeted commit
 ```
+
+* You can avoid merging directly the commit into your branch, to review the changes first, by using the option `--no-commit`: 
+
+```
+git checkout <branchName>
+git cherry-pick SHA1 --no-commit      #hash of the targeted commit
+git add -A                            #add the modifications as you wish
+```
+
+* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://stackoverflow.com/a/1405189/1768736 and http://nuclearsquid.com/writings/git-add/
 
 ### Cherry-picking several commits from a branch (and modifying them if needed)
 
@@ -87,3 +105,36 @@ git rebase -i master
 ```
 
 * During the rebasing, you can also edit a commit before including it (modify 'pick' to 'edit', see "amending a commit" above)
+* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://nuclearsquid.com/writings/git-add/
+
+### Preparing a highly-diverged branch before merge
+
+(see https://www.atlassian.com/git/tutorials/merging-vs-rebasing/conceptual-overview)
+
+In some cases, a feature branch and the main branch have diverged so much that the merge will be messy. As an alternative to merging, you can rebase the feature branch onto the main branch before merging, e.g.: 
+
+```
+git checkout feature-branch
+git rebase -i master
+#[Clean feature-branch]
+git checkout master
+git merge feature-branch
+```
+
+* The interactive rebasing will let you modify the commits as you wish (see points "Amending any commit" and "Cherry-picking several commits from a branch" above).
+
+* **Warning**: never rebase commits that have been made public on a remote repository. In that case, create a temporary branch to do the rebasing, e.g.: 
+
+```
+git checkout feature-branch
+git checkout -b clean-feature-branch
+git rebase -i master
+# [Clean up the history]
+git checkout master
+git merge clean-feature-branch
+```
+
+From https://www.atlassian.com/git/tutorials/merging-vs-rebasing/conceptual-overview: 
+"This moves the entire feature branch to begin on the tip of the master branch, effectively incorporating all of the new commits in master. But, instead of using a merge commit, rebasing re-writes the project history by creating brand new commits for each commit in the original branch.
+
+The major benefit of rebasing is that you get a much cleaner project history. First, it eliminates the unnecessary merge commits required by git merge. Second, as you can see in the above diagram, rebasing also results in a perfectly linear project history—you can follow the tip of feature all the way to the beginning of the project without any forks. This makes it easier to navigate your project with commands like `git log`, `git bisect`, and `gitk`."
