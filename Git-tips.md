@@ -121,7 +121,9 @@ git checkout master
 git merge feature-branch
 ```
 
-* The interactive rebasing will let you modify the commits as you wish (see points "Amending any commit" and "Cherry-picking several commits from a branch" above).
+* During the interactive rebasing, you can edit a commit before including it (modify 'pick' to 'edit', see "amending a commit" above)
+
+* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://nuclearsquid.com/writings/git-add/
 
 * **Warning**: never rebase commits that have been made public on a remote repository. In that case, create a temporary branch to do the rebasing, e.g.: 
 
