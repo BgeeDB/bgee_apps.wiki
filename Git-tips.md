@@ -60,7 +60,7 @@ git commit --amend   #add --no-edit if you don't want to edit the commit message
 git rebase --continue
 ```
 
-* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://nuclearsquid.com/writings/git-add/
+* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://stackoverflow.com/a/1085191/1768736 and http://nuclearsquid.com/writings/git-add/
 
 * If you wanted to split the commit, once you moved to the desired commit using rebase, you can do `git reset HEAD^`, then, pick and commit the files as you wish.
 
@@ -81,7 +81,7 @@ git cherry-pick SHA1 --no-commit      #hash of the targeted commit
 git add -A                            #add the modifications as you wish
 ```
 
-* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://stackoverflow.com/a/1405189/1768736 and http://nuclearsquid.com/writings/git-add/
+* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://stackoverflow.com/a/1405189/1768736, http://stackoverflow.com/a/1085191/1768736 and http://nuclearsquid.com/writings/git-add/
 
 ### Cherry-picking several commits from a branch (and modifying them if needed)
 
@@ -105,7 +105,7 @@ git rebase -i master
 ```
 
 * During the rebasing, you can also edit a commit before including it (modify 'pick' to 'edit', see "amending a commit" above)
-* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://nuclearsquid.com/writings/git-add/
+* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://stackoverflow.com/a/1085191/1768736 and http://nuclearsquid.com/writings/git-add/
 
 ### Preparing a highly-diverged branch before merge
 
@@ -123,7 +123,7 @@ git merge feature-branch
 
 * During the interactive rebasing, you can edit a commit before including it (modify 'pick' to 'edit', see "amending a commit" above)
 
-* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://nuclearsquid.com/writings/git-add/
+* You can even edit the modifications inside a file before including them using `git add --patch` or `git add -p`, see http://stackoverflow.com/a/1085191/1768736 and http://nuclearsquid.com/writings/git-add/
 
 * **Warning**: never rebase commits that have been made public on a remote repository. In that case, create a temporary branch to do the rebasing, e.g.: 
 
