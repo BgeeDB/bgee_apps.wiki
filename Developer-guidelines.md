@@ -107,6 +107,8 @@ Here are presented important outlines: </p>
 
 ### Default constructors  
 
+If you have no constructor defined in a class, you must create an explicit 0-arg constructor, to be sure you didn't let it public by mistake.
+
 From http://www.oracle.com/technetwork/articles/java/index-137868.html: "Good programming practice dictates that code should never make use of default constructors in public APIs: all constructors should be explicit. That is, all default constructors in public and protected classes should be turned into explicit constructor declarations with the appropriate access modifier. This explicit declaration also gives you a place to write documentation comments.
 
 The reason this is good programming practice is that an explicit declaration helps prevents a class from inadvertently being made instantiable, as the design engineer has to actually make a decision about the constructor's access. We have had several cases where we did not want a public class to be instantiable, but the programmer overlooked the fact that its default constructor was public. If a class is inadvertently allowed to be instantiable in a released version of a product, upward compatibility dictates that the unintentional constructor be retained in future versions. Under these unfortunate circumstances, the constructor should be made explicit and deprecated (using `@deprecated`).
