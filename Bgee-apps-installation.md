@@ -37,7 +37,7 @@ Install [Maven](http://maven.apache.org/) (`mvn` command in terminal).  Any non-
 
 Recommended IDE is Eclipse: 
 
-* Install Eclipse IDE for Java EE Developers (see [Eclipse download page](http://www.eclipse.org/downloads/))
+* Install Eclipse IDE for Java EE Developers (see [Eclipse download page](http://www.eclipse.org/downloads/)). You need the "Mars" version (there is a problem of type resolution in lambda expression in Eclipse Luna).
 
 * Install [m2e](http://www.eclipse.org/m2e/) (a connector between Maven and Eclipse)
 
