@@ -41,6 +41,8 @@ Recommended IDE is Eclipse:
 
 * Install [m2e](http://www.eclipse.org/m2e/) (a connector between Maven and Eclipse)
 
+* Install [m2e-wtp](https://www.eclipse.org/m2e-wtp/) (a connector between m2e and the Eclipse Web Tools Project (WTP))
+
 ### MySQL
 
 If you want to be able to run integration tests (not mandatory), you need to install a MySQL database somewhere, version >= 5.6 (hmm, version >= 5.0 should be fine). 
