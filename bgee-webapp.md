@@ -25,6 +25,34 @@ This page documents the use of the module `bgee-webapp`. Table of content:
 
 * You might want to edit the Maven configuration file `BGEE_APPS_HOME/bgee-webapp/pom.xml`, notably to edit the properties `css.version` and `js.version`. This allows to automatically append a suffix to javascript and/or css files, to force the update of the files in client cache (this allows to change this suffix at each Bgee release). This is usually done only for official releases.
 
+* You need to configure the database connection parameters. To do that, you need to add a profile in your Maven `settings.xml` file (`~/.m2` directory, or `MAVEN_HOME/conf` directory, e.g., `/usr/share/maven/conf`), defining the properties `filter.dao.jdbc.url`, `filter.dao.jdbc.username`, and `filter.dao.jdbc.password`, used in `bgee-webapp/src/main/resources/bgee.dao.properties` (because for now, the webapp doesn't use a DataSource). It is recommended to make this profile deactivated when used within Eclipse (in case you want to deploy the webapp within Eclipse using a test database): 
+
+```<settings>
+  ...
+  <profiles>
+    ...
+    <!-- Profile used to configure bgee-webapp, defining the properties to be used 
+         for a normal build of the WAR file,activated when m2e is NOT used, so, 
+         when the webapp is not launched from within eclipse. -->
+    <profile>
+      <id>bgee-webapp-main</id>
+      <activation>
+        <property>
+            <name>!m2e.version</name>
+        </property>
+      </activation>
+      <properties>
+        <filter.dao.jdbc.url>prodConnectionURL</filter.dao.jdbc.url>
+        <filter.dao.jdbc.username>prodUsername</filter.dao.jdbc.username>
+        <filter.dao.jdbc.password>prodPass</filter.dao.jdbc.password>
+      </properties>
+    </profile>
+    ...
+  </profiles>
+  ...
+</settings>
+```
+
 ### Maven WAR file build
 
 * Build the webapp and all the modules it depends on, to generate the Bgee webapp WAR file in `BGEE_APPS_HOME/bgee-webapp/target/`. To create the WAR file, skipping integration tests and javadoc generation: 
@@ -44,6 +72,33 @@ mvn clean install -DskipITs -Dmaven.javadoc.skip=true --projects bgee-dao-api,bg
 * You can open a `Servers view` which will allow you to avoid the `Run on server` procedure:    
   * In the menu `Window` > `Show View` > `Servers`. In this new view you can stop and relaunch the server, without having a new browser window opening each time.
   * Often, when modifying static files, such as javascript or css files, Eclipse does not rebuild the module, and the modifications are not seen after relaunching the server. In that case, right click on the module `bgee-webapp`, `Refresh`, then launch the server.
+* The webapp needs to have access to a Bgee database. To configure the connection parameters to use when launching the webapp in Eclipse, you need to define test values for the properties `filter.dao.jdbc.url`, `filter.dao.jdbc.username`, and `filter.dao.jdbc.password`, used in `bgee-webapp/src/main/resources/bgee.dao.properties`. Edit your Maven `settings.xml` file with a profile activated when `m2e` is used (`~/.m2` directory, or `MAVEN_HOME/conf` directory, e.g., `/usr/share/maven/conf`): 
+
+```<settings>
+  ...
+  <profiles>
+    ...
+    <!-- Profile used to configure bgee-webapp, that is activated when m2e is used,
+         so, when the webapp is launched from within Eclipse for tests -->
+    <profile>
+      <id>eclipse-webapp-test</id>
+      <activation>
+        <property>
+            <name>m2e.version</name>
+        </property>
+      </activation>
+      <properties>
+        <filter.dao.jdbc.url>testConnectionURL</filter.dao.jdbc.url>
+        <filter.dao.jdbc.username>testUsername</filter.dao.jdbc.username>
+        <filter.dao.jdbc.password>testPass</filter.dao.jdbc.password>
+      </properties>
+    </profile>
+    ...
+  </profiles>
+  ...
+</settings>
+```
+
 
 ## Java layout
 
