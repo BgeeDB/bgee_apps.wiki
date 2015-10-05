@@ -42,7 +42,7 @@ This page documents the use of the module `bgee-webapp`. Table of content:
         </property>
       </activation>
       <properties>
-        <filter.dao.jdbc.url>prodConnectionURL</filter.dao.jdbc.url>
+        <filter.dao.jdbc.url>jdbc:log4jdbc:mysql://prodHost:3306/bgee_vXX</filter.dao.jdbc.url>
         <filter.dao.jdbc.username>prodUsername</filter.dao.jdbc.username>
         <filter.dao.jdbc.password>prodPass</filter.dao.jdbc.password>
       </properties>
@@ -88,7 +88,7 @@ mvn clean install -DskipITs -Dmaven.javadoc.skip=true --projects bgee-dao-api,bg
         </property>
       </activation>
       <properties>
-        <filter.dao.jdbc.url>testConnectionURL</filter.dao.jdbc.url>
+        <filter.dao.jdbc.url>jdbc:log4jdbc:mysql://testHost:3306/bgee_vXX</filter.dao.jdbc.url>
         <filter.dao.jdbc.username>testUsername</filter.dao.jdbc.username>
         <filter.dao.jdbc.password>testPass</filter.dao.jdbc.password>
       </properties>
