@@ -2,6 +2,7 @@ This page aims at providing useful references about Git.
 
 * [Branching](#branching)
 * [Advanced merge and rebase](#advanced-merge-and-rebase)
+  * [Put back last commit into staging area](#put-back-last-commit-into-staging-area)
   * [Amending any commit (not only the last one)](#amending-any-commit-not-only-the-last-one)
   * [Cherry-picking a specific commit from a branch](#cherry-picking-a-specific-commit-from-a-branch)
   * [Cherry-picking several commits from a branch (and modifying them if needed)](#cherry-picking-several-commits-from-a-branch-and-modifying-them-if-needed)
@@ -43,6 +44,10 @@ git merge --no-ff <targetBranch>
 ```
 
 ## Advanced merge and rebase
+
+### Put back last commit into staging area
+
+    git reset --soft HEAD^
 
 ### Amending any commit (not only the last one)
 
