@@ -45,6 +45,7 @@ Labels used so far. Usually, an issue is one of:
 * `bug`: something broken, but it could still have a low priority if we don't really care...
 * `Code`: purely technical, issue only meant to improve code quality.
 * `Suggestion`: idea throwing, not yet decided whether to be implemented.
+* `Discussion`: well, as the label says...
 
 
 Effort: 
