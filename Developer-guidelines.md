@@ -34,9 +34,26 @@ For tips about how to use git, see our [Git tips wiki page](https://gitlab.isb-s
 ## Task definitions and assignments 
 
 * We use the issue tracker to define and assign tasks. 
-* We use labels to define task priorities: priority - low, medium, high; and effort - low, medium, high. `effort: low` should represent less than 1-2 days of work; `effort: medium` less than a week; `effort: high`, more than a week.
-* When starting a task defined in an issue, you should assign it to you, so that other team members know that you are working on it. You should pick tasks in descending order of priority, then in ascending order of effort.
+* When starting a task defined in an issue, you should assign it to you, so that other team members know that you are working on it. 
 * When the work on an issue is completed, label it as `resolved`, to be reviewed before closing. Do not close issues directly from Git commit messages.
+
+Labels used so far. Usually, an issue is one of: 
+* `Enhancement` and/or `UI enhancement`: 
+  * `Enhancement`: will add something interesting/useful from a user perspective. 
+  * `UI enhancement`: will add something interesting/useful from a user perspective, related to visualizations in the webapp. 
+* `Critical`: essential to do for correct following development iterations. 
+* `bug`: something broken, but it could still have a low priority if we don't really care...
+* `Code`: purely technical, issue only meant to improve code quality.
+* `Suggestion`: idea throwing, not yet decided whether to be implemented.
+
+
+Effort: 
+* `effort: low`: 1-2 days of work for one person
+* `effort: medium`: about a week of work for one person
+* `effort: high`: a week or more of work for one person.
+
+Priorities: `priority: low`, `priority: medium`, `priority: high`.
+
 
 ## Code writing conventions 
 
