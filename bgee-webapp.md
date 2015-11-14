@@ -67,9 +67,10 @@ mvn clean install -DskipITs -Dmaven.javadoc.skip=true --projects bgee-dao-api,bg
 
 ### Eclipse embedded deployment 
 
-* The Eclipse version for Java EE Developers is shipped with an embedded tomcat server. To run the webapp on this server, right click on the module `bgee-webapp`, then `Run As` > `Run on Server`. 
-* This will open the webapp home page in an embedded browser, but you can access the webapp using any browser at `http:localhost:8080/`. 
-* You can open a `Servers view` which will allow you to avoid the `Run on server` procedure:    
+* You can run the webapp directly from within Eclipse, however, you cannot use the embedded Eclipse tomcat server: our webapp uses some `Filter`s in `WEB-INF/web.xml` that are part of the regular distribution of tomcat since version 7, but not part of the basic Eclipse embedded server. 
+* To point Eclipse to a regular Tomcat installation: in the menu `Window` > `Show View` > `Servers`. Right click on this view > `new`. Add path to your local installation of tomcat.
+* To run the webapp in Eclipse, right click on the module `bgee-webapp`, then `Run As` > `Run on Server`. The webapp is now accessible at `http:localhost:8080/` (or other location if you modified the default configuration when adding the server). 
+* You can also use the `Servers view` to avoid the `Run on server` procedure:    
   * In the menu `Window` > `Show View` > `Servers`. In this new view you can stop and relaunch the server, without having a new browser window opening each time.
   * Often, when modifying static files, such as javascript or css files, Eclipse does not rebuild the module, and the modifications are not seen after relaunching the server. In that case, right click on the module `bgee-webapp`, `Refresh`, then launch the server.
 * The webapp needs to have access to a Bgee database. To configure the connection parameters to use when launching the webapp in Eclipse, you need to define test values for the properties `filter.dao.jdbc.url`, `filter.dao.jdbc.username`, and `filter.dao.jdbc.password`, used in `bgee-webapp/src/main/resources/bgee.dao.properties`. Edit your Maven `settings.xml` file with a profile activated when `m2e` is used (`~/.m2` directory, or `MAVEN_HOME/conf` directory, e.g., `/usr/share/maven/conf`): 
