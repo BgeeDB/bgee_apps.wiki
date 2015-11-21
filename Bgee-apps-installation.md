@@ -232,7 +232,11 @@ Based on the order of the phases, this command would execute unit tests, and int
 
 * If you'd like to run integration tests, you need an additional configuration (note: you will still be able to run unit tests in any case; but integration tests depend on the machine environment, this is why you need to add a configuration in your `settings.xml` file).
 
-* For these integration tests, you will need a MySQL database running, and you need to provide the root username and password in your `settings.xml`: 
+* For these integration tests, you will need a MySQL database *running* (Maen won't start it for you), and you need to provide the root username and password in your `settings.xml` (see below). 
+
+* You'll also need to have the R software installed, notably, its command line script.
+
+* Example `settings.xml`: 
 
 ```xml
 <settings>
@@ -240,17 +244,18 @@ Based on the order of the phases, this command would execute unit tests, and int
   <profiles>
     ...
     <profile>
-      <id>bgee-database-root</id>
+      <id>bgee-integration-test</id>
       <properties>
         <bgee.database.root.username>rootUsername</bgee.database.root.username>
-        <bgee.database.root.password>rootPassword</bgee.database.root.password>
+        <bgee.database.root.password>rootPassword</bgee.database.root.password
+        <it.org.bgee.core.topAnatRScriptExecutable>/usr/bin/Rscript</it.org.bgee.core.topAnatRScriptExecutable>
       </properties>
     </profile>
   ...
   </profiles>
   ...
   <activeProfiles>
-    <activeProfile>bgee-database-root</activeProfile>
+    <activeProfile>bgee-integration-test</activeProfile>
     ...
   </activeProfiles>
   ...
