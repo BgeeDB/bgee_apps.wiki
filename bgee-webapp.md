@@ -25,7 +25,9 @@ This page documents the use of the module `bgee-webapp`. Table of content:
 
 * You might want to edit the Maven configuration file `BGEE_APPS_HOME/bgee-webapp/pom.xml`, notably to edit the properties `css.version` and `js.version`. This allows to automatically append a suffix to javascript and/or css files, to force the update of the files in client cache (this allows to change this suffix at each Bgee release). This is usually done only for official releases.
 
-* You need to configure the database connection parameters. To do that, you need to add a profile in your Maven `settings.xml` file (`~/.m2` directory, or `MAVEN_HOME/conf` directory, e.g., `/usr/share/maven/conf`), defining the properties `filter.dao.jdbc.url`, `filter.dao.jdbc.username`, and `filter.dao.jdbc.password`, used in `bgee-webapp/src/main/resources/bgee.dao.properties` (because for now, the webapp doesn't use a DataSource). It is recommended to make this profile deactivated when used within Eclipse (in case you want to deploy the webapp within Eclipse using a test database): 
+* You need to configure the database connection parameters. To do that, you need to add a profile in your Maven `settings.xml` file (`~/.m2` directory, or `MAVEN_HOME/conf` directory, e.g., `/usr/share/maven/conf`), defining the properties `filter.dao.jdbc.url`, `filter.dao.jdbc.username`, and `filter.dao.jdbc.password`, used in `bgee-webapp/src/main/resources/bgee.dao.properties` (because for now, the webapp doesn't use a DataSource). It is recommended to make this profile deactivated when used within Eclipse (in case you want to deploy the webapp within Eclipse using a test database). See example below.
+
+* Similarly, you need to configure the parameters for TopAnat (directories where to write results, location of R executable...). This should also be configured through profiles in your Maven `settings.xml` file, this will allow to define some properties in `bgee-webapp/src/main/resources/bgee.properties`. See example below. 
 
 ```<settings>
   ...
@@ -42,9 +44,14 @@ This page documents the use of the module `bgee-webapp`. Table of content:
         </property>
       </activation>
       <properties>
+        <!-- Properties for database connection -->
         <filter.dao.jdbc.url>jdbc:log4jdbc:mysql://prodHost:3306/bgee_vXX</filter.dao.jdbc.url>
         <filter.dao.jdbc.username>prodUsername</filter.dao.jdbc.username>
         <filter.dao.jdbc.password>prodPass</filter.dao.jdbc.password>
+        <!-- Properties for running TopAnat -->
+        <filter.org.bgee.core.topAnatRWorkingDirectory>/var/bgee/topanat/results/</filter.org.bgee.core.topAnatRWorkingDirectory>
+        <filter.org.bgee.core.topAnatResultsWritingDirectory>/var/bgee/topanat/results/</filter.org.bgee.core.topAnatResultsWritingDirectory>
+        <filter.org.bgee.core.topAnatRScriptExecutable>/usr/bin/Rscript</filter.org.bgee.core.topAnatRScriptExecutable>
       </properties>
     </profile>
     ...
