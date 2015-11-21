@@ -29,6 +29,10 @@ This page documents the use of the module `bgee-webapp`. Table of content:
 
 * Similarly, you need to configure the parameters for TopAnat (directories where to write results, location of R executable...). This should also be configured through profiles in your Maven `settings.xml` file, this will allow to define some properties in `bgee-webapp/src/main/resources/bgee.properties`. See example below. 
 
+* You need to install R, and to create the directories needed by TopAnat. Corresponding properties: `org.bgee.core.topAnatRScriptExecutable` (e.g., `/usr/bin/Rscript`), `org.bgee.core.topAnatRWorkingDirectory` (e.g.; `/var/bgee/topanat/results`), and `org.bgee.core.topAnatResultsWritingDirectory` (e.g., `/var/bgee/topanat/results`)
+
+* Example `settings.xml` file: 
+
 ```<settings>
   ...
   <profiles>
