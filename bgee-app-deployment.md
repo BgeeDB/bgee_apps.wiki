@@ -74,6 +74,10 @@ unzip -Z bgee-webapp-14.war
 
 ## 3) Bgee webapps configuration
 
+- Change owner of the **bgee-webapp-14/** folder, should be the tomcat user (tomcat8 or tomcat7) and the root group
+```
+drwxr-xr-x 8 tomcat8 root        4096 May 16 15:46 bgee-webapp-14/
+```
 - For readability in the tomcat webapps manager, better to add bgee version, if not already done, in the **bgee-webapp-14/WEB-INF/web.xml** file:
 ```
 <display-name>BGee: a dataBase for Gene Expression Evolution</display-name>
