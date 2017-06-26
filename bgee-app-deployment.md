@@ -91,3 +91,12 @@ unzip -Z bgee-webapp-14.war
 
 ## 4) Active new webapps
 
+To active or (re-)load the webapps, it is simpler to use the tomcat webapps manager available at
+- http://bioinfo.unil.ch/manager/html  for the production server
+- http://altbioinfo.unil.ch/manager/html  for altbioinfo
+
+Login/password are stored in the **TOMCAT_WEBAPPS/conf/tomcat-users.xml** file
+
+From the interface choose the webapps you want to Reload/Recharger, usually the last one that point to **/** Path/Chemin through the bgee-webapp-latest link.
+
+Check your changes in the application!
