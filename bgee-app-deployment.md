@@ -90,7 +90,7 @@ unzip  bgee-webapp-14.war
 cd TOMCAT_WEBAPPS/bgee_webapps/
 chown -R tomcat8:root bgee-webapp-14/                        OR                    chown -R tomcat7:root bgee-webapp-14/
 ls -l
-    drwxr-xr-x 8 tomcat8 root        4096 May 16 15:46 bgee-webapp-14/
+               drwxr-xr-x 8 tomcat8 root        4096 May 16 15:46 bgee-webapp-14/
 ```
 - For readability in the tomcat webapps manager, better to add bgee version, if not already done, in the **bgee-webapp-14/WEB-INF/web.xml** file:
 ```
