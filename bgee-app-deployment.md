@@ -43,7 +43,7 @@ ls -l
 The file *TOMCAT_WEBAPPS/conf/Catalina/localhost/ROOT.xml* defined this replacement:
 ```
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<Context docBase="**TOMCAT_WEBAPPS**/bgee_webapps/bgee-webapp-13" reloadable="false" />
+<Context docBase="**TOMCAT_WEBAPPS**/bgee_webapps/bgee-webapp-latest" reloadable="false" />
 ```
 
 ## 2') Update a bgee webapps
@@ -52,11 +52,16 @@ The file *TOMCAT_WEBAPPS/conf/Catalina/localhost/ROOT.xml* defined this replacem
 
 ## 2) Update or Install a new bgee webapps
 
+- Create a *bgee-webapp-14* folder
+```
+mkdir TOMCAT_WEBAPPS/bgee_webapps/bgee-webapp-14
+```
+
 - If you install a new version of bgee, think to update the **bgee-webapp-latest** symlink in *TOMCAT_WEBAPPS/bgee_webapps/*
 ```
-bgee-webapp-latest -> bgee-webapp-13/
-     should now point to
-bgee-webapp-latest -> bgee-webapp-14/
+cd TOMCAT_WEBAPPS/bgee_webapps/
+rm bgee-webapp-latest
+ln -s bgee-webapp-14  bgee-webapp-latest
 ```
 
 - and add a symlink in *TOMCAT_WEBAPPS/webapps/*
@@ -67,16 +72,24 @@ ln -s ../bgee_webapps/bgee-webapp-14  bgee14
 - Go into the *TOMCAT_WEBAPPS/bgee_webapps/* folder, and copy the **bgee-webapp-14.war** file there.
 - Check the **bgee-webapp-14.war** file
 ```
+cd TOMCAT_WEBAPPS/bgee_webapps/bgee-webapp-14/
 unzip -Z bgee-webapp-14.war
 ```
 - You need now to unzip the war and to check the configuration of some files as described in part **3)**
+```
+cd TOMCAT_WEBAPPS/bgee_webapps/bgee-webapp-14/
+unzip  bgee-webapp-14.war
+```
 
 
 ## 3) Bgee webapps configuration
 
 - Change owner of the **bgee-webapp-14/** folder, should be the tomcat user (tomcat8 or tomcat7) and the root group
 ```
-drwxr-xr-x 8 tomcat8 root        4096 May 16 15:46 bgee-webapp-14/
+cd TOMCAT_WEBAPPS/bgee_webapps/
+chown -R tomcat8:root bgee-webapp-14/                        OR                    chown -R tomcat7:root bgee-webapp-14/
+ls -l
+     drwxr-xr-x 8 tomcat8 root        4096 May 16 15:46 bgee-webapp-14/
 ```
 - For readability in the tomcat webapps manager, better to add bgee version, if not already done, in the **bgee-webapp-14/WEB-INF/web.xml** file:
 ```
