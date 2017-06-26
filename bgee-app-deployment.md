@@ -47,7 +47,7 @@ The file *TOMCAT_WEBAPPS/conf/Catalina/localhost/ROOT.xml* defined this replacem
 ```
 
 
-## 2) Install or update a new bgee webapps
+## 2) Install a new bgee webapps
 
 - If you install a new version of bgee, think to update the **bgee-webapp-latest** symlink in *TOMCAT_WEBAPPS/bgee_webapps/*
 ```
@@ -55,7 +55,14 @@ bgee-webapp-latest -> bgee-webapp-13/
      should now point to
 bgee-webapp-latest -> bgee-webapp-14/
 ```
+
 - and add a symlink in *TOMCAT_WEBAPPS/webapps/*
 ```
 ln -s ../bgee_webapps/bgee-webapp-14  bgee14
+```
+
+- Go into the *TOMCAT_WEBAPPS/bgee_webapps/* folder, and copy the **bgee-webapp-14.war** file there.
+- Check the **bgee-webapp-14.war** file
+```
+unzip -Z bgee-webapp-14.war
 ```
