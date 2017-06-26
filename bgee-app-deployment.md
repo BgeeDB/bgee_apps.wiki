@@ -46,8 +46,11 @@ The file *TOMCAT_WEBAPPS/conf/Catalina/localhost/ROOT.xml* defined this replacem
 <Context docBase="**TOMCAT_WEBAPPS**/bgee_webapps/bgee-webapp-13" reloadable="false" />
 ```
 
+## 2') Update a bgee webapps
 
-## 2) Install a new bgee webapps
+- Rename the previous *bgee-webapp-14* folder to keep track of configuration files!!!
+
+## 2) Update or Install a new bgee webapps
 
 - If you install a new version of bgee, think to update the **bgee-webapp-latest** symlink in *TOMCAT_WEBAPPS/bgee_webapps/*
 ```
@@ -66,3 +69,16 @@ ln -s ../bgee_webapps/bgee-webapp-14  bgee14
 ```
 unzip -Z bgee-webapp-14.war
 ```
+- You need now to unzip the war and to check the configuration of some files as described in part **3)**
+
+
+## 3) Bgee webapps configuration
+
+- For readability in the tomcat webapps manager, better to add bgee version, if not already done, in the **bgee-webapp-14/WEB-INF/web.xml** file:
+```
+<display-name>BGee: a dataBase for Gene Expression Evolution</display-name>
+    should be
+<display-name>BGee (v14): a dataBase for Gene Expression Evolution</display-name>
+```
+- Check database connection parameters in the **bgee-webapp-14/WEB-INF/classes/bgee.dao.properties** file
+- 
