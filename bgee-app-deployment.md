@@ -80,5 +80,14 @@ unzip -Z bgee-webapp-14.war
     should be
 <display-name>BGee (v14): a dataBase for Gene Expression Evolution</display-name>
 ```
+
 - Check database connection parameters in the **bgee-webapp-14/WEB-INF/classes/bgee.dao.properties** file
-- 
+- Check other main parameters in the **bgee-webapp-14/WEB-INF/classes/bgee.properties** file
+
+1.  bgee version MUST be in the __org.bgee.webapp.bgeeRootDirectory parameter__ = http://bgee.org/bgee14/
+2.  bgee version MUST be in the topanat path parameters: **org.bgee.webapp.requestParametersStorageDirectory**, **org.bgee.core.topAnatRWorkingDirectory** and **org.bgee.core.topAnatResultsWritingDirectory**
+3. bgee version MUST be in the FTP/download parameters. **current** must NOT be used here to simplify future updates!
+
+
+## 4) Active new webapps
+
