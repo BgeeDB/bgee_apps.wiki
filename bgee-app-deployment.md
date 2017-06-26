@@ -15,7 +15,9 @@ Usual tomcat war are (auto-)deployed in the *TOMCAT_WEBAPPS/webapps/* folder
 
 This is a bit different for bgee (of course) !
 
-Bgee webapps are deployed (unzipped) in the *TOMCAT_WEBAPPS/bgee_webapps/* folder, under the name **bgee-webapp-X**!
+### Default tomcat webapps
+
+Bgee webapps are deployed (**unzipped**) in the *TOMCAT_WEBAPPS/bgee_webapps/* folder, under the name **bgee-webapp-X**!
 
 A symlink links bgee webapps in the *TOMCAT_WEBAPPS/webapps/* folder to help clarify things in the tomcat webapps manager (explained later):
 ```
@@ -25,4 +27,25 @@ ls -l
     lrwxrwxrwx  1 root    root          31 Jun 26 14:48 bgee14 -> ../bgee_webapps/bgee-webapp-14/
 ```
 
-In *TOMCAT_WEBAPPS/bgee_webapps/*  
+### Bgee tomcat webapps
+
+In *TOMCAT_WEBAPPS/bgee_webapps/* a **bgee-webapp-latest** symlink points to the latest bgee version!
+
+This **bgee-webapp-latest** is used to replaced the tomcat **ROOT** webapps called by default.
+```
+cd TOMCAT_WEBAPPS/bgee_webapps/
+ls -l
+    drwxr-xr-x 8 tomcat7 tomcat7     4096 Jun 26 14:48 bgee-webapp-13/
+    -rw-r--r-- 1 root    root    18421771 Feb 20  2016 bgee-webapp-13.war
+    lrwxrwxrwx 1 root    root          14 Jun 26 14:53 bgee-webapp-latest -> bgee-webapp-13/
+```
+
+The file *TOMCAT_WEBAPPS/conf/Catalina/localhost/ROOT.xml* defined this replacement:
+```
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<Context docBase="**TOMCAT_WEBAPPS**/bgee_webapps/bgee-webapp-13" reloadable="false" />
+```
+
+
+## 2) Install or update a new bgee webapps
+
