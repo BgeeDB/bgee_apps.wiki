@@ -66,6 +66,7 @@ ln -s bgee-webapp-14  bgee-webapp-latest
 
 - and add a symlink in *TOMCAT_WEBAPPS/webapps/*
 ```
+cd TOMCAT_WEBAPPS/webapps/
 ln -s ../bgee_webapps/bgee-webapp-14  bgee14
 ```
 
