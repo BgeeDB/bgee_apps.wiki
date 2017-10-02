@@ -59,6 +59,12 @@ If you want to be able to run integration tests (not mandatory), you need to ins
 
 * To do so, you need to edit a `settings.xml` configuration file, either in your `~/.m2` directory, or in the `MAVEN_HOME/conf` directory (e.g., `/usr/share/maven/conf`). Such a file should already exist in these directories.
 
+* You can ALSO use the pre-configured `settings.xml` files available in the repository: `BGEE_APPS_HOME/bgee-webapp/` (see https://stackoverflow.com/questions/1261215/maven-command-to-determine-which-settings-xml-file-maven-is-using)
+
+```
+mvn install --settings BGEE_APPS_HOME/bgee-webapp/settings_prod.xml
+```
+
 * You need to edit the `<profiles>` and `<activeProfiles>` sections: 
 
 ```xml
