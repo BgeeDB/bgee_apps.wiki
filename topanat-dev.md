@@ -1,4 +1,4 @@
-This page describes how to work on the development of topAnat. Before reading this page, you should read [Bgee apps installation](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/Bgee-apps-installation) and [Bgee-webapp documentation](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp). Table of content: 
+This page describes how to work on the development of topAnat. Before reading this page, you should read [Bgee apps installation](https://github.com/BgeeDB/bgee_apps/wiki/Bgee-apps-installation) and [Bgee-webapp documentation](https://github.com/BgeeDB/bgee_apps/wiki/bgee-webapp). Table of content: 
 
 * [topAnat development](#topanat-development)
   * [Layout](#layout)
@@ -20,10 +20,10 @@ On the Java side (under `BGEE_APPS_HOME/bgee-webapp/src/main/java/`):
 * The views responsible for rendering topAnat data for generating responses from the server are: `org.bgee.view.html.HtmlTopAnatDisplay` and `org.bgee.view.json.JsonTopAnatDisplay` (more could be added, for instance to render some data in TSV). 
 
 On the javascript side: 
-* the javascript code for topAnat is in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/topanat.js`. In Eclipse, the `js` directory appears under `Deployed Resources`. (Maybe at some point of the development, it might be needed to modify other javascript files from the Bgee webapp, see [the Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout) of Bgee)
+* the javascript code for topAnat is in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/js/topanat.js`. In Eclipse, the `js` directory appears under `Deployed Resources`. (Maybe at some point of the development, it might be needed to modify other javascript files from the Bgee webapp, see [the Javascript layout](https://github.com/BgeeDB/bgee_apps/wiki/bgee-webapp#javascript-layout) of Bgee)
 
 On the css side: 
-* the css code for topAnat is in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/css/topanat.css`. In Eclipse, the `css` directory appears under `Deployed Resources`. (Maybe at some point of the development, it might be needed to modify other CSS files from the Bgee webapp, see [the CSS layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#css-layout)) of Bgee)
+* the css code for topAnat is in `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/css/topanat.css`. In Eclipse, the `css` directory appears under `Deployed Resources`. (Maybe at some point of the development, it might be needed to modify other CSS files from the Bgee webapp, see [the CSS layout](https://github.com/BgeeDB/bgee_apps/wiki/bgee-webapp#css-layout)) of Bgee)
 
 ### Access topAnat page on server
 
@@ -43,7 +43,7 @@ Note: these static files were originally stored in `BGEE_APPS_HOME/frontend-dev/
 
 Note that these static files use the actual `topanat.js` and `topanat.css` files of the Bgee webapp, so they will be broken as soon as these files will be edited. Maybe we could copy the first version in the `examples` directory then.
 
-* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/basic_test.html` implements a basic AngularJS test, using `topanat.js`. The only modification is that this static HTML page also imports the JS file `static_page_params.js`, allowing to change the parameters used by the Bgee javascript functions (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
+* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/basic_test.html` implements a basic AngularJS test, using `topanat.js`. The only modification is that this static HTML page also imports the JS file `static_page_params.js`, allowing to change the parameters used by the Bgee javascript functions (see [Bgee Javascript layout](https://github.com/BgeeDB/bgee_apps/wiki/bgee-webapp#javascript-layout)). 
 
 Example to load static HTML pages: this page could be loaded from file system, or from your localhost at `http://localhost:8080/topanat-dev/frontend-dev/examples/basic_test.html` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)), or from the test server at `http://altbgee.unil.ch/topanat-dev/frontend-dev/examples/basic_test.html` (see [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)).
 
@@ -67,7 +67,7 @@ Added in `basic_test.html` as compared to regular Bgee files:
 
 (**before** the import of `topanat.js` but **after** the import of `common.js`)
 
-* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/localhost_ajax.html` adds a test of an AJAX query made to a Bgee webapp deployed on your `localhost` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). The only modification as compared to `basic_test.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
+* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/localhost_ajax.html` adds a test of an AJAX query made to a Bgee webapp deployed on your `localhost` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). The only modification as compared to `basic_test.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://github.com/BgeeDB/bgee_apps/wiki/bgee-webapp#javascript-layout)). 
 
 Example to load static HTML pages: this page could be loaded from file system, or from your localhost at `http://localhost:8080/topanat-dev/frontend-dev/examples/localhost_ajax.html` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)). The AJAX query does not work on the test server, because of the host configuration to use `localhost:8080` (see below).
 
@@ -88,7 +88,7 @@ GLOBAL_PROPS.setBgeeHost('localhost:8080');
 **Note**: the `topanat-dev` webapp has been modified to allow cross-domain queries from any origin. 
 
 
-* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/test_server_ajax.html` adds a test of an AJAX query made to the Bgee topanat-dev webapp on test server (i.e., `http://altbgee.unil.ch/topanat-dev/?page=top_anat` see [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)). The only modification as compared to `localhost_ajax.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#javascript-layout)). 
+* `BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/examples/test_server_ajax.html` adds a test of an AJAX query made to the Bgee topanat-dev webapp on test server (i.e., `http://altbgee.unil.ch/topanat-dev/?page=top_anat` see [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)). The only modification as compared to `localhost_ajax.html` is to change the host used to perform AJAX queries (see [Bgee Javascript layout](https://github.com/BgeeDB/bgee_apps/wiki/bgee-webapp#javascript-layout)). 
 
 Example to load static HTML pages: this page could be loaded from file system, or from your localhost at `http://localhost:8080/topanat-dev/frontend-dev/examples/test_server_ajax.html` (see [deploy the test webapp on localhost](#deploy-the-test-webapp-on-localhost)), or from the test server at `http://altbgee.unil.ch/topanat-dev/frontend-dev/examples/test_server_ajax.html` (see [deploy the test webapp on test server](#deploy-the-test-webapp-on-test-server)).
 
@@ -111,11 +111,11 @@ GLOBAL_PROPS.setBgeeHost('altbgee.unil.ch');
 
 ## Deploy the test webapp on localhost
 
-Follow the instructions to [deploy webapp on server](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/bgee-webapp#deploy-webapp-on-server): the webapp can either be deployed through a real Tomcat server installed on your machine, or through Eclipse. 
+Follow the instructions to [deploy webapp on server](https://github.com/BgeeDB/bgee_apps/wiki/bgee-webapp#deploy-webapp-on-server): the webapp can either be deployed through a real Tomcat server installed on your machine, or through Eclipse. 
 
 * If you choose to use a real Tomcat server, the path to access the webapp will be the same as the name of the WAR file deployed in `TOMCAT_HOME/webapps/`. So, to access the webapp at the URL `http://localhost:8080/topanat-dev/`, the WAR file must be named `topanat-dev.war` (the Bgee webapp has been configured on the `topAnat` branch to generate a WAR file with such a name in `BGEE_APPS_HOME/bgee-webapp/target/`).
 
-* If you choose to deploy the webapp through Eclipse, you should have nothing more to do, and the webapp should be accessible at the URL `http://localhost:8080/topanat-dev/` (configuration made in `BGEE_APPS_HOME/bgee-webapp/.settings/org.eclipse.wst.common.component`). **Unless** you had already imported the webapp in Eclipse before this configuration was made. In which case you need to delete the project from Eclipse and to re-import it (see [Eclipse: import project](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/Bgee-apps-installation#eclipse-import)).
+* If you choose to deploy the webapp through Eclipse, you should have nothing more to do, and the webapp should be accessible at the URL `http://localhost:8080/topanat-dev/` (configuration made in `BGEE_APPS_HOME/bgee-webapp/.settings/org.eclipse.wst.common.component`). **Unless** you had already imported the webapp in Eclipse before this configuration was made. In which case you need to delete the project from Eclipse and to re-import it (see [Eclipse: import project](https://github.com/BgeeDB/bgee_apps/wiki/Bgee-apps-installation#eclipse-import)).
 
 Unless you made other modifications, the topAnat page should be accessible at `http://localhost:8080/topanat-dev/?page=top_anat`.
 
@@ -139,7 +139,7 @@ You can deploy the WAR file of the webapp on the test server through its Tomcat 
 
 On the `topAnat` branch, the project has been modified so that: i) the resources built in `BGEE_APPS_HOME/bgee-webapp/target/` (and notably, the WAR file to be deployed on the test server) are named with the prefix `topanat-dev` (instead of `bgee-webapp-${project.version}`); ii) Eclipse deploys the webapp to the context-root `/topanat-dev` (instead of an empty context-root); iii) a new directory allows to access static HTML files (`BGEE_APPS_HOME/bgee-webapp/src/main/webapp/frontend-dev/`).
 
-**Important**: after merging the `topAnat` branch, don't forget to restore the original settings. To see all modifications made: https://gitlab.isb-sib.ch/Bgee/bgee_apps/compare/68b9ec8d...d4092bda and 2d829f3da504740
+**Important**: after merging the `topAnat` branch, don't forget to restore the original settings. To see all modifications made: https://github.com/BgeeDB/bgee_apps/compare/68b9ec8d...d4092bda and 2d829f3da504740
 
 * in `BGEE_APPS_HOME/bgee-webapp/.settings/org.eclipse.wst.common.component`, modify 
 
