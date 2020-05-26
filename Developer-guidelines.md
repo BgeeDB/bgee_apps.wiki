@@ -29,7 +29,7 @@ We follow the Git branching model as described [here](http://nvie.com/posts/a-su
 * Do not use a fast-forward merge, even if possible, when merging a feature branch containing several commits (`git merge --no-ff <targetBranch>`). This allows to see all modifications from the feature branch in one additional commit. 
 * The commit message of the no-fastforward merge to the `develop` branch should contain the issue number it addresses (e.g., "see issue#xxx"). Do not close directly the issue from the commit message (our policy is to tag the issue as `resolved`, to be reviewed before closing).  
 
-For tips about how to use git, see our [Git tips wiki page](https://gitlab.isb-sib.ch/Bgee/bgee_apps/wikis/Git-tips).
+For tips about how to use git, see our [Git tips wiki page](https://github.com/BgeeDB/bgee_apps/wiki/Git-tips).
 
 ## Task definitions and assignments 
 
